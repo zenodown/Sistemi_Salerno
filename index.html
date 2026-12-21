@@ -5,14 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="tool">
   <meta name="design-style" content="showroom">
-  <meta name="theme-color" content="#fbfbfd">
   <meta name="application-name" content="Bolletta acqua">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Bolletta acqua">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23006bd6'/%3E%3Cpath d='M32 12C32 12 18 28.5 18 39a14 14 0 0 0 28 0C46 28.5 32 12 32 12z' fill='%23ffffff'/%3E%3Cpath d='M25.5 39.5a6.5 6.5 0 0 0 5 6.3' stroke='%23006bd6' stroke-width='2.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23006bd6'/%3E%3Cpath d='M32 12C32 12 18 28.5 18 39a14 14 0 0 0 28 0C46 28.5 32 12 32 12z' fill='%23ffffff'/%3E%3C/svg%3E">
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Bolletta%20acqua%22%2C%22short_name%22%3A%22Bolletta%20acqua%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23fbfbfd%22%2C%22theme_color%22%3A%22%23006bd6%22%7D">
+  <meta name="theme-color" content="#fbfbfd">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23006bd6'/%3E%3Cpath d='M32 12C32 12 18 28.5 18 39a14 14 0 0 0 28 0C46 28.5 32 12 32 12z' fill='%23ffffff'/%3E%3Cpath d='M25.5 38.5a6.5 6.5 0 0 0 5 6.3' stroke='%23006bd6' stroke-width='2.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
   <title>Calcolo bottetta acqua</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
   <style>
@@ -35,22 +32,20 @@
 
       /* Accents */
       --primary: #006bd6;
-      --on-primary: #ffffff;
       --primary-hover: #0058b0;
+      --on-primary: #ffffff;
       --primary-container: #e8f1fd;
       --on-primary-container: #0058b0;
       --secondary: #bf4800;
       --tertiary: #1d1d1f;
       --error: #d70015;
-      --on-error: #ffffff;
       --error-container: #fff0f1;
+      --on-error: #ffffff;
 
       /* Semantic */
       --positive: #248a3d;
       --positive-container: #eaf7ee;
       --warning: #bf4800;
-
-      /* Focus ring */
       --focus: #006bd6;
 
       /* Data series */
@@ -61,22 +56,9 @@
       --data-context: #aeaeb2;
 
       /* Fonts */
-      --font-headline: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-label: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-
-      /* Shape */
-      --rounded: 9999px;
-      --rounded-md: 0.75rem;
-      --rounded-lg: 1.25rem;
-      --rounded-full: 9999px;
-
-      /* Style effects */
-      --headline-tracking: -0.035em;
-      --subhead-tracking: -0.02em;
-      --figure-tracking: -0.03em;
-      --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
-      --focus-ring: 0 0 0 3px var(--primary-container);
+      --font-headline: 'Inter Tight', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
 
       /* Type scale (Focused Tool) */
       --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
@@ -84,7 +66,21 @@
       --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
       --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
       --label-size: 0.75rem;
-      --hero-figure-size: clamp(2.35rem, 1.85rem + 1.9vw, 3.25rem);
+      --hero-figure-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.75rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --headline-tracking: -0.035em;
+      --section-tracking: -0.02em;
+      --figure-tracking: -0.03em;
+      --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+      --focus-ring: 0 0 0 3px rgb(0 107 214 / 0.22);
+      --chevron: " \203A";
 
       /* Spacing scale */
       --space-xs: 0.25rem;
@@ -103,7 +99,6 @@
       --dur-long: 420ms;
     }
 
-    /* Base reset */
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       overflow-x: clip;
@@ -117,7 +112,6 @@
       -webkit-font-smoothing: antialiased;
     }
     header { position: static !important; }
-    button, input, select, textarea { font-family: inherit; }
 
     .page-grid {
       display: grid;
@@ -129,379 +123,98 @@
     }
     .page-grid * { min-width: 0; }
 
-    /* Centered Showroom header */
+    /* Centered Headline Stack */
     .headline-stack {
       text-align: center;
-      padding-block: var(--space-lg) var(--space-md);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: var(--space-sm);
+      padding-block: var(--space-xl) var(--space-md);
+      animation: riseIn var(--dur-long) var(--ease-out) both;
     }
-
-    .brand-row {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-
-    .drop-emblem {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--rounded-md);
-      background-color: var(--primary);
-      color: var(--on-primary);
+    .app-eyebrow {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: var(--space-xs);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0;
+      margin-bottom: var(--space-sm);
+    }
+    .app-eyebrow svg {
+      width: 16px;
+      height: 16px;
+      color: var(--primary);
       flex-shrink: 0;
     }
-
-    .app-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: var(--space-xs) var(--space-md);
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-      border-radius: var(--rounded-full);
-      font-size: var(--label-size);
-      font-weight: 600;
-    }
-
     .headline-stack h1 {
-      margin: var(--space-xs) 0 0;
       font-family: var(--font-headline);
       font-size: var(--display-size);
       font-weight: 700;
       letter-spacing: var(--headline-tracking);
-      line-height: 1.06;
+      line-height: 1.05;
       color: var(--on-surface);
-    }
-
-    .headline-stack .lede {
       margin: 0;
-      color: var(--on-surface-variant);
+    }
+    .headline-stack .lede {
       font-size: var(--subhead-size);
-      font-weight: 500;
-      max-width: 52ch;
+      color: var(--on-surface-variant);
+      max-width: 48ch;
+      margin: var(--space-sm) auto 0;
+      font-weight: 400;
     }
 
-    /* Two-column workspace grid */
-    .workspace-grid {
+    /* Bento Grid Layout */
+    .bento-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
-      gap: var(--space-lg);
-      align-items: start;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: stretch;
     }
+    .col-5 { grid-column: span 5; }
+    .col-7 { grid-column: span 7; }
+    .col-4 { grid-column: span 4; }
+    .col-8 { grid-column: span 8; }
+    .col-12 { grid-column: span 12; }
 
+    /* Showroom Borderless Rounded Tiles */
     .tile {
       background-color: var(--surface-container-low);
       border-radius: var(--rounded-lg);
       padding: var(--space-lg);
       border: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: riseIn var(--dur-long) var(--ease-out) both;
     }
-
     .tile-title {
-      margin: 0 0 var(--space-md);
       font-family: var(--font-headline);
       font-size: var(--headline-size);
-      font-weight: 600;
-      letter-spacing: var(--subhead-tracking);
-      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: var(--section-tracking);
+      line-height: 1.1;
       color: var(--on-surface);
+      margin: 0;
     }
-
-    /* Inputs & Form */
-    .inputs-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-md);
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-
-    .field label {
-      font-size: var(--label-size);
-      font-weight: 500;
-      color: var(--on-surface-variant);
-    }
-
-    .field input {
-      width: 100%;
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      background-color: var(--background);
-      color: var(--on-surface);
-      border: 1px solid var(--outline);
-      border-radius: var(--rounded-md);
+    .tile-subtitle {
       font-size: var(--body-size);
-      font-variant-numeric: tabular-nums;
-      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
-    }
-
-    .field input:hover {
-      border-color: var(--on-surface-variant);
-    }
-
-    .field input:focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
-      border-color: var(--primary);
-    }
-
-    .field-featured input {
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-      border-color: var(--primary);
-      font-weight: 600;
-    }
-
-    /* Summary strip inside input tile */
-    .reading-summary {
-      margin-top: var(--space-md);
-      padding: var(--space-md);
-      background-color: var(--background);
-      border-radius: var(--rounded-md);
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-md);
-    }
-
-    .summary-cell {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-
-    .summary-label {
-      font-size: var(--label-size);
-      font-weight: 500;
       color: var(--on-surface-variant);
-    }
-
-    .summary-val {
-      font-size: var(--body-size);
-      font-weight: 600;
-      color: var(--on-surface);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Quick consumption chips */
-    .chips-section {
-      margin-top: var(--space-md);
-    }
-
-    .chips-label {
-      display: block;
-      font-size: var(--label-size);
-      font-weight: 500;
-      color: var(--on-surface-variant);
-      margin-bottom: var(--space-sm);
-    }
-
-    .chips-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-    }
-
-    .chip-btn {
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
-      border-radius: var(--rounded);
-      border: 0;
-      background-color: var(--background);
-      color: var(--on-surface);
-      font-size: 0.875rem;
-      font-weight: 500;
-      cursor: pointer;
-      font-variant-numeric: tabular-nums;
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-    }
-
-    .chip-btn:hover {
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-    }
-
-    .chip-btn.is-active {
-      background-color: var(--primary);
-      color: var(--on-primary);
-    }
-
-    .chip-btn:focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
-    }
-
-    /* Checkboxes */
-    .options-list {
-      margin-top: var(--space-md);
-      padding-top: var(--space-md);
-      border-top: 1px solid var(--outline-variant);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
-    }
-
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded-md);
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out);
-    }
-
-    .check-row:hover {
-      background-color: var(--background);
-    }
-
-    .check-row input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--primary);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .check-row input[type="checkbox"]:focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
-    }
-
-    .check-row span {
-      font-size: 0.9375rem;
-      color: var(--on-surface);
-    }
-
-    /* Action buttons */
-    .actions-row {
-      margin-top: var(--space-md);
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      align-items: center;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-xs);
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-lg);
-      border-radius: var(--rounded);
-      border: 0;
-      font-size: 0.875rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
-    }
-
-    .btn:active { transform: scale(0.98); }
-    .btn:focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
-    }
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background-color: var(--primary);
-      color: var(--on-primary);
-    }
-    .btn-primary:hover {
-      background-color: var(--primary-hover);
-    }
-
-    .btn-secondary {
-      background-color: var(--surface-container);
-      color: var(--on-surface);
-    }
-    .btn-secondary:hover {
-      background-color: var(--surface-container-high);
-    }
-
-    .btn-ghost {
-      background-color: transparent;
-      color: var(--primary);
-      padding-inline: var(--space-md);
-    }
-    .btn-ghost:hover {
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-    }
-
-    .status-banner {
-      margin-top: var(--space-sm);
-      min-height: 1.5rem;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--positive);
-    }
-
-    .error-banner {
-      margin-top: var(--space-md);
-      padding: var(--space-md);
-      border-radius: var(--rounded-md);
-      background-color: var(--error-container);
-      color: var(--error);
-      font-size: 0.9375rem;
-      font-weight: 500;
-    }
-
-    /* Hero Output Card */
-    .result-stack {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-    }
-
-    .hero-tile {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-      transition: opacity var(--dur-short) var(--ease-out);
-    }
-
-    .hero-tile.is-invalid {
-      opacity: 0.45;
-    }
-
-    .hero-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: var(--space-md);
-    }
-
-    .hero-eyebrow {
-      display: block;
-      font-size: var(--label-size);
-      font-weight: 600;
-      color: var(--secondary);
-      margin-bottom: var(--space-xs);
-    }
-
-    .hero-total-label {
-      display: block;
-      font-size: var(--label-size);
-      font-weight: 500;
-      color: var(--on-surface-variant);
-    }
-
-    .hero-figure {
       margin: var(--space-xs) 0 0;
+    }
+
+    /* Hero Output Tile */
+    .hero-tile {
+      justify-content: space-between;
+      text-align: center;
+    }
+    .hero-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .hero-figure {
       font-family: var(--font-headline);
       font-size: var(--hero-figure-size);
       font-weight: 700;
@@ -509,32 +222,43 @@
       line-height: 1.05;
       color: var(--on-surface);
       font-variant-numeric: tabular-nums;
+      margin-block: var(--space-xs);
     }
-
+    .hero-caption {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
     .hero-pills {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: var(--space-sm);
     }
-
-    .metric-pill {
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
       padding: var(--space-xs) var(--space-md);
-      border-radius: var(--rounded-full);
-      background-color: var(--background);
-      color: var(--on-surface);
-      font-size: 0.875rem;
-      font-weight: 600;
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
       font-variant-numeric: tabular-nums;
     }
-
-    /* Breakdown sub-tiles inside Hero */
-    .split-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-md);
+    .status-chip.neutral {
+      background-color: var(--background);
+      color: var(--on-surface);
     }
 
-    .sub-tile {
+    .mini-bento {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      text-align: left;
+    }
+    .mini-stat {
       background-color: var(--background);
       border-radius: var(--rounded-md);
       padding: var(--space-md);
@@ -542,180 +266,426 @@
       flex-direction: column;
       gap: var(--space-xs);
     }
+    .mini-stat-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .mini-stat-val {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .mini-stat-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
 
-    .sub-tile-label {
+    /* Controls & Form */
+    .tile-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-family: var(--font-label);
       font-size: var(--label-size);
       font-weight: 500;
       color: var(--on-surface-variant);
     }
+    .field input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .field input:focus-visible {
+      border-color: var(--focus);
+      box-shadow: var(--focus-ring);
+    }
+    .field.is-primary-input input {
+      font-weight: 600;
+      border-color: var(--primary);
+    }
 
-    .sub-tile-value {
-      font-family: var(--font-headline);
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: var(--figure-tracking);
+    /* Quick summary strip inside controls */
+    .reading-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background-color: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+    }
+    .strip-cell {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .strip-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .strip-value {
+      font-size: var(--body-size);
+      font-weight: 600;
       color: var(--on-surface);
       font-variant-numeric: tabular-nums;
     }
 
-    .sub-tile-caption {
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Cost composition bar */
-    .composition-box {
-      background-color: var(--background);
-      border-radius: var(--rounded-md);
-      padding: var(--space-md);
+    /* Quick Chips */
+    .chips-group {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
       gap: var(--space-sm);
     }
-
-    .comp-bar {
-      width: 100%;
-      height: 12px;
-      border-radius: var(--rounded-full);
-      background-color: var(--surface-container);
-      overflow: hidden;
-      display: flex;
-      gap: 2px;
+    .group-label {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .chip-btn.active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .chip-btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
     }
 
+    /* Options & Toggles */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .toggle-tile {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border-radius: var(--rounded-md);
+      cursor: pointer;
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .toggle-tile:hover {
+      background-color: var(--surface-container);
+    }
+    .toggle-tile input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .toggle-tile input[type="checkbox"]:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .inline-amount-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .inline-amount-field label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .inline-amount-field input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+    .inline-amount-field input:focus-visible {
+      border-color: var(--focus);
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Buttons (Showroom pills + chevron links) */
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-lg);
+      border: 0;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+    .btn-primary:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-lg);
+      border: 0;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+    .btn-secondary:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .btn-secondary.is-active-preset {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .link-more {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: transparent;
+      border: 0;
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .link-more:hover {
+      text-decoration: underline;
+    }
+    .link-more::after {
+      content: var(--chevron);
+    }
+    .link-more:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      border-radius: var(--rounded);
+    }
+
+    .feedback-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--positive);
+      background-color: var(--positive-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .feedback-pill[hidden] { display: none; }
+
+    .error-banner {
+      background-color: var(--error-container);
+      color: var(--error);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      font-size: var(--body-size);
+      font-weight: 500;
+    }
+    .error-banner[hidden] { display: none; }
+
+    /* Cost Composition Visual Tile */
+    .composition-bar {
+      display: flex;
+      width: 100%;
+      height: 14px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background-color: var(--surface-container);
+      gap: 2px;
+    }
     .comp-seg {
       height: 100%;
       transition: width var(--dur-short) var(--ease-out);
     }
-
-    .seg-acq { background-color: var(--data-1); }
-    .seg-serv { background-color: var(--data-3); }
-    .seg-fixed { background-color: var(--data-2); }
-    .seg-iva { background-color: var(--data-context); }
-
-    .comp-legend {
+    .legend-list {
       display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-md);
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
-
-    .legend-item {
+    .legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: var(--body-size);
+      padding-block: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .legend-row:last-child { border-bottom: 0; }
+    .legend-left {
       display: inline-flex;
       align-items: center;
-      gap: var(--space-xs);
-      font-variant-numeric: tabular-nums;
+      gap: var(--space-sm);
+      color: var(--on-surface);
     }
-
     .legend-dot {
       width: 10px;
       height: 10px;
       border-radius: var(--rounded-full);
       flex-shrink: 0;
     }
-
-    /* Verification helper strip */
-    .verify-tile {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-      padding: var(--space-md) var(--space-lg);
-    }
-
-    .verify-copy {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-
-    .verify-copy strong {
-      font-size: 0.9375rem;
+    .legend-val {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
       color: var(--on-surface);
     }
 
-    .verify-copy span {
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
-    }
-
-    /* Analytical Table */
-    .table-header-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: var(--space-sm);
-      margin-bottom: var(--space-md);
-    }
-
-    .table-header-bar .tile-title {
-      margin-bottom: 0;
-    }
-
-    .table-meta {
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
-    }
-
+    /* Table */
     .table-scroll {
       width: 100%;
       overflow-x: auto;
     }
-
     .detail-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9375rem;
+      font-size: var(--body-size);
     }
-
-    .detail-table th,
-    .detail-table td {
-      padding: 0.8rem var(--space-sm);
-      border-bottom: 1px solid var(--outline-variant);
-      text-align: left;
-    }
-
     .detail-table th {
+      text-align: left;
+      font-family: var(--font-label);
       font-size: var(--label-size);
       font-weight: 500;
       color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
     }
-
+    .detail-table td {
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      vertical-align: middle;
+    }
     .detail-table .num {
       text-align: right;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
-
-    .detail-table tbody tr:last-child td {
-      border-bottom: 0;
-    }
-
-    .detail-table tr.row-subtotal td {
+    .detail-table tr.is-subtotal td {
       font-weight: 600;
-      background-color: var(--background);
+      color: var(--on-surface);
     }
-
-    .detail-table tr.row-total td {
+    .detail-table tr.is-total td {
       font-family: var(--font-headline);
       font-weight: 700;
-      font-size: 1.0625rem;
-      color: var(--on-primary-container);
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
       background-color: var(--primary-container);
+      border-bottom: 0;
+    }
+    .detail-table tr.is-total td:first-child {
+      border-top-left-radius: var(--rounded-md);
+      border-bottom-left-radius: var(--rounded-md);
+      padding-left: var(--space-md);
+    }
+    .detail-table tr.is-total td:last-child {
+      border-top-right-radius: var(--rounded-md);
+      border-bottom-right-radius: var(--rounded-md);
+      padding-right: var(--space-md);
     }
 
-    /* Collapsible integrated parameters (<details>) */
-    .params-details {
-      background-color: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md) var(--space-lg);
+    /* Accordion in calce */
+    details.param-accordion {
+      width: 100%;
     }
-
-    .params-summary {
+    details.param-accordion summary {
       list-style: none;
       cursor: pointer;
       display: flex;
@@ -725,28 +695,32 @@
       min-height: 44px;
       font-family: var(--font-headline);
       font-size: var(--subhead-size);
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: var(--section-tracking);
       color: var(--on-surface);
     }
-
-    .params-summary::-webkit-details-marker { display: none; }
-
-    .params-summary-hint {
-      font-family: var(--font-body);
-      font-size: var(--label-size);
-      font-weight: 500;
+    details.param-accordion summary::-webkit-details-marker { display: none; }
+    details.param-accordion summary:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      border-radius: var(--rounded-md);
+    }
+    .accordion-chevron {
+      width: 20px;
+      height: 20px;
       color: var(--primary);
+      transition: transform var(--dur-short) var(--ease-in-out);
+      flex-shrink: 0;
     }
-
-    .params-grid {
-      margin-top: var(--space-md);
-      padding-top: var(--space-md);
-      border-top: 1px solid var(--outline-variant);
+    details.param-accordion[open] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .param-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-      gap: var(--space-md);
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
     }
-
     .param-item {
       background-color: var(--background);
       border-radius: var(--rounded-md);
@@ -755,21 +729,19 @@
       flex-direction: column;
       gap: var(--space-xs);
     }
-
     .param-name {
       font-size: var(--label-size);
-      font-weight: 500;
       color: var(--on-surface-variant);
+      font-weight: 500;
     }
-
     .param-val {
-      font-size: 0.9375rem;
+      font-size: var(--body-size);
       font-weight: 600;
       color: var(--on-surface);
       font-variant-numeric: tabular-nums;
     }
-
-    .param-note {
+    .source-note {
+      margin: var(--space-md) 0 0;
       font-size: var(--label-size);
       color: var(--on-surface-variant);
     }
@@ -777,37 +749,37 @@
     /* Footer */
     .app-footer {
       text-align: center;
-      padding: var(--space-md) var(--space-md) var(--space-xl);
+      padding: var(--space-md) var(--space-lg) var(--space-xl);
       color: var(--on-surface-variant);
-      font-size: 0.875rem;
+      font-size: var(--label-size);
+      font-weight: 500;
     }
 
-    /* Responsive adjustments */
-    @media (max-width: 860px) {
-      .workspace-grid {
-        grid-template-columns: minmax(0, 1fr);
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
       }
-      .result-stack {
-        order: -1;
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
       }
+    }
+
+    @media (max-width: 900px) {
+      .col-5, .col-7, .col-4, .col-8 { grid-column: span 12; }
     }
 
     @media (max-width: 640px) {
       .page-grid {
-        grid-template-columns: minmax(0, 1fr);
-        padding: var(--space-md);
+        padding: var(--space-sm);
         gap: var(--space-md);
       }
-      .inputs-grid,
-      .reading-summary,
-      .split-grid {
-        grid-template-columns: minmax(0, 1fr);
+      .inputs-grid, .reading-strip, .options-grid, .mini-bento {
+        grid-template-columns: 1fr;
       }
       .tile {
         padding: var(--space-md);
-      }
-      .actions-row .btn {
-        width: 100%;
       }
     }
 
@@ -820,768 +792,801 @@
     }
 
     @media print {
-      .actions-row,
-      .chips-section,
-      .verify-tile,
-      .params-summary-hint {
-        display: none !important;
-      }
-      body, .tile, .sub-tile {
-        background-color: #ffffff !important;
-      }
-      .workspace-grid {
-        grid-template-columns: minmax(0, 1fr) !important;
-      }
+      .actions-bar, .chips-group, .options-grid { display: none !important; }
+      .tile { background-color: var(--background); border: 1px solid var(--outline-variant); }
     }
   </style>
 </head>
 <body>
   <div class="page-grid">
     <header class="headline-stack">
-      <div class="brand-row">
-        <div class="drop-emblem" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2.5C12 2.5 5.5 10.1 5.5 14.8a6.5 6.5 0 0 0 13 0C18.5 10.1 12 2.5 12 2.5zm-2.6 12.6a2.8 2.8 0 0 0 2.1 2.7.75.75 0 1 1-.3 1.47 4.3 4.3 0 0 1-3.3-4.17.75.75 0 0 1 1.5 0z"/>
-          </svg>
-        </div>
-        <span class="app-tag">Bolletta acqua</span>
+      <div class="app-eyebrow">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+        </svg>
+        <span>Bolletta acqua</span>
       </div>
       <h1>Calcolo bottetta acqua</h1>
       <p class="lede" id="subtitleText">Sistemi Salerno • fino al 31-12-2026</p>
     </header>
 
-    <main class="workspace-grid">
-      <!-- Left column: Inputs, quick chips, options, actions -->
-      <section class="tile" aria-labelledby="inputsHeading">
-        <h2 class="tile-title" id="inputsHeading">Letture e periodo di calcolo</h2>
+    <main class="bento-grid">
+      <!-- Tile 1: Hero Output (Lead with the answer) -->
+      <section class="tile hero-tile col-5" id="resultSection" aria-live="polite">
+        <div>
+          <div class="hero-label">Totale</div>
+          <div class="hero-figure" id="totalAmount">56,65 €</div>
+          <div class="hero-caption" id="heroPeriodCaption">32 giorni • 15 mc calcolati</div>
+        </div>
+
+        <div class="hero-pills">
+          <span class="status-chip"><span id="badgeMc">15</span> mc</span>
+          <span class="status-chip neutral"><span id="badgeDays">32</span> giorni</span>
+          <span class="status-chip neutral" id="badgeDailyRate">0,469 mc/giorno</span>
+        </div>
+
+        <div class="mini-bento">
+          <div class="mini-stat">
+            <span class="mini-stat-label">Quota fissa (giorni)</span>
+            <span class="mini-stat-val" id="fixedGross">2,30 €</span>
+            <span class="mini-stat-sub" id="fixedNetSub">Imponibile 2,09 € + IVA 10%</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-label">Quota variabile (mc)</span>
+            <span class="mini-stat-val" id="varGross">53,65 €</span>
+            <span class="mini-stat-sub" id="varNetSub">Imponibile 48,77 € + IVA 10%</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-label">Imponibile totale</span>
+            <span class="mini-stat-val" id="imponibileVal">51,27 €</span>
+            <span class="mini-stat-sub" id="adminSub">Incl. Art. 55: 0,41 €</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-label">Imposte IVA e F.C. IVA</span>
+            <span class="mini-stat-val" id="ivaVal">5,18 €</span>
+            <span class="mini-stat-sub" id="ivaSub">IVA 10% + IVA 22%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tile 2: Inputs & Controls -->
+      <section class="tile col-7">
+        <div class="tile-header-row">
+          <div>
+            <h2 class="tile-title">Letture e parametri</h2>
+            <p class="tile-subtitle">Inserisci date e letture del contatore per calcolare la bolletta.</p>
+          </div>
+          <button type="button" class="btn-secondary" id="lastBillBtn" onclick="applyLastBillPreset()">Ultima fattura</button>
+        </div>
+
+        <div id="errorBox" class="error-banner" hidden></div>
 
         <div class="inputs-grid">
           <div class="field">
             <label for="prevDate">Data lettura precedente</label>
-            <input type="date" id="prevDate" value="2026-11-29">
+            <input type="date" id="prevDate" value="2026-11-29" oninput="handleInputChange()" onchange="handleInputChange()">
           </div>
           <div class="field">
             <label for="prevReading">Lettura precedente (mc)</label>
-            <input type="number" id="prevReading" value="563" min="0" step="1" inputmode="numeric">
+            <input type="number" id="prevReading" value="563" min="0" step="1" inputmode="numeric" oninput="handleInputChange()" onchange="handleInputChange()">
           </div>
           <div class="field">
             <label for="currDate">Data lettura attuale</label>
-            <input type="date" id="currDate" value="2026-12-31">
+            <input type="date" id="currDate" value="2026-12-31" oninput="handleInputChange()" onchange="handleInputChange()">
           </div>
-          <div class="field field-featured">
+          <div class="field is-primary-input">
             <label for="currReading">Lettura attuale (mc)</label>
-            <input type="number" id="currReading" value="578" min="0" step="1" inputmode="numeric">
+            <input type="number" id="currReading" value="578" min="0" step="1" inputmode="numeric" oninput="handleInputChange()" onchange="handleInputChange()">
           </div>
         </div>
 
-        <div class="reading-summary" aria-live="polite">
-          <div class="summary-cell">
-            <span class="summary-label">Lettura precedente</span>
-            <span class="summary-val" id="summaryPrev">29/11/2026 • 563 mc</span>
+        <div class="reading-strip">
+          <div class="strip-cell">
+            <span class="strip-label">Precedente</span>
+            <span class="strip-value" id="showPrev">29/11/2026 • 563 mc</span>
           </div>
-          <div class="summary-cell">
-            <span class="summary-label">Lettura attuale</span>
-            <span class="summary-val" id="summaryCurr">31/12/2026 • 578 mc</span>
+          <div class="strip-cell">
+            <span class="strip-label">Attuale</span>
+            <span class="strip-value" id="showCurr">31/12/2026 • 578 mc</span>
           </div>
-          <div class="summary-cell">
-            <span class="summary-label">Giorni e consumo totale</span>
-            <span class="summary-val" id="summaryPeriod">32 giorni • 15 mc</span>
-          </div>
-        </div>
-
-        <div class="chips-section">
-          <span class="chips-label">Consumi rapidi (sommati alla lettura precedente)</span>
-          <div class="chips-row" role="group" aria-label="Consumi rapidi">
-            <button type="button" class="chip-btn" data-mc="0">0 mc</button>
-            <button type="button" class="chip-btn" data-mc="5">5 mc</button>
-            <button type="button" class="chip-btn" data-mc="10">10 mc</button>
-            <button type="button" class="chip-btn is-active" data-mc="15">15 mc</button>
-            <button type="button" class="chip-btn" data-mc="20">20 mc</button>
-            <button type="button" class="chip-btn" data-mc="30">30 mc</button>
+          <div class="strip-cell">
+            <span class="strip-label">Giorni e consumo totale</span>
+            <span class="strip-value" id="showPeriod">32 giorni • 15 mc</span>
           </div>
         </div>
 
-        <div class="options-list">
-          <label class="check-row" for="roundToEuro">
-            <input type="checkbox" id="roundToEuro">
-            <span>Arrotonda il totale all'euro</span>
+        <div class="chips-group" role="group" aria-label="Consumi rapidi">
+          <span class="group-label">Consumi rapidi:</span>
+          <button type="button" class="chip-btn" data-mc="0" onclick="applyQuickMc(0)">0 mc</button>
+          <button type="button" class="chip-btn" data-mc="5" onclick="applyQuickMc(5)">5 mc</button>
+          <button type="button" class="chip-btn" data-mc="10" onclick="applyQuickMc(10)">10 mc</button>
+          <button type="button" class="chip-btn active" data-mc="15" onclick="applyQuickMc(15)">15 mc</button>
+          <button type="button" class="chip-btn" data-mc="20" onclick="applyQuickMc(20)">20 mc</button>
+          <button type="button" class="chip-btn" data-mc="30" onclick="applyQuickMc(30)">30 mc</button>
+        </div>
+
+        <div class="options-grid">
+          <label class="toggle-tile" for="roundToEuro">
+            <input type="checkbox" id="roundToEuro" onchange="handleInputChange()">
+            <span>Arrotonda totale all'euro</span>
           </label>
-          <label class="check-row" for="includePrevRounding">
-            <input type="checkbox" id="includePrevRounding" checked>
-            <span>Includi arrotondamento precedente (+0,20 €)</span>
+          <label class="toggle-tile" for="includeAdminFee">
+            <input type="checkbox" id="includeAdminFee" checked onchange="handleInputChange()">
+            <span>Spese amministrative (0,41 € + IVA 22%)</span>
           </label>
-          <label class="check-row" for="includeAdminFee">
-            <input type="checkbox" id="includeAdminFee" checked>
-            <span>Includi spese amministrative (0,41 € + IVA 22%)</span>
+          <label class="toggle-tile" for="includePrevRounding">
+            <input type="checkbox" id="includePrevRounding" checked onchange="handleInputChange()">
+            <span>Includi arrotondamento precedente</span>
           </label>
+          <div class="inline-amount-field">
+            <label for="prevRoundingAmount">Importo arrotondamento precedente (€)</label>
+            <input type="number" id="prevRoundingAmount" value="0.20" step="0.01" inputmode="decimal" oninput="handleInputChange()" onchange="handleInputChange()">
+          </div>
         </div>
 
-        <div class="actions-row">
-          <button type="button" class="btn btn-primary" id="saveParamsBtn">💾 Salva parametri in locale</button>
-          <button type="button" class="btn btn-secondary" id="pdfBtn">📄 Genera PDF riassuntivo</button>
-          <button type="button" class="btn btn-ghost" id="resetParamsBtn">↺ Ripristina predefiniti</button>
+        <div class="actions-bar">
+          <button type="button" class="btn-primary" id="saveParamsBtn" onclick="saveParams()">Salva parametri in locale</button>
+          <button type="button" class="btn-secondary" id="pdfBtn" onclick="generateSummaryPdf()">Genera PDF riassuntivo</button>
+          <button type="button" class="link-more" id="resetParamsBtn" onclick="resetParams()">Ripristina predefiniti</button>
+          <span class="feedback-pill" id="saveFeedback" role="status" hidden></span>
         </div>
-
-        <div class="status-banner" id="statusBanner" role="status" aria-live="polite"></div>
-        <div class="error-banner" id="errorBanner" role="alert" hidden></div>
       </section>
 
-      <!-- Right column (top on mobile): Hero output + verification preset -->
-      <div class="result-stack">
-        <section class="tile hero-tile" id="heroTile" aria-labelledby="heroTotalLabel">
-          <div class="hero-header">
-            <div>
-              <span class="hero-eyebrow">Sistemi Salerno Servizi Idrici S.p.A.</span>
-              <span class="hero-total-label" id="heroTotalLabel">Totale calcolato</span>
-              <p class="hero-figure" id="heroTotalValue">56,65 €</p>
-            </div>
-            <div class="hero-pills">
-              <span class="metric-pill" id="pillDays">32 giorni</span>
-              <span class="metric-pill" id="pillMc">15 mc</span>
-            </div>
-          </div>
+      <!-- Tile 3: Ripartizione dei costi -->
+      <section class="tile col-4">
+        <div>
+          <h2 class="tile-title">Ripartizione spesa</h2>
+          <p class="tile-subtitle">Incidenza delle componenti sul totale calcolato.</p>
+        </div>
 
-          <div class="split-grid">
-            <div class="sub-tile">
-              <span class="sub-tile-label">Quota fissa (giorni)</span>
-              <span class="sub-tile-value" id="fixedGrossVal">2,30 €</span>
-              <span class="sub-tile-caption" id="fixedNetCaption">Imponibile 2,09 € + IVA 10%</span>
-            </div>
-            <div class="sub-tile">
-              <span class="sub-tile-label">Quota variabile (mc)</span>
-              <span class="sub-tile-value" id="varGrossVal">53,65 €</span>
-              <span class="sub-tile-caption" id="varNetCaption">Imponibile 48,77 € + IVA 10%</span>
-            </div>
-            <div class="sub-tile">
-              <span class="sub-tile-label">Imponibile totale</span>
-              <span class="sub-tile-value" id="imponibileVal">51,27 €</span>
-              <span class="sub-tile-caption" id="imponibileCaption">IVA 10% + IVA 22%</span>
-            </div>
-            <div class="sub-tile">
-              <span class="sub-tile-label">Imposte IVA</span>
-              <span class="sub-tile-value" id="ivaTotVal">5,18 €</span>
-              <span class="sub-tile-caption" id="ivaBreakdownCaption">10%: 5,09 € • 22%: 0,09 €</span>
-            </div>
-          </div>
+        <div class="composition-bar" id="compositionBar" aria-hidden="true">
+          <div class="comp-seg" id="segAcq" style="background-color: var(--data-1); width: 58%;"></div>
+          <div class="comp-seg" id="segDep" style="background-color: var(--data-2); width: 24%;"></div>
+          <div class="comp-seg" id="segFix" style="background-color: var(--data-3); width: 4%;"></div>
+          <div class="comp-seg" id="segOther" style="background-color: var(--data-4); width: 5%;"></div>
+          <div class="comp-seg" id="segIva" style="background-color: var(--data-context); width: 9%;"></div>
+        </div>
 
-          <div class="composition-box">
-            <span class="sub-tile-label">Ripartizione dell'importo calcolato</span>
-            <div class="comp-bar" aria-hidden="true">
-              <div class="comp-seg seg-acq" id="segAcq" style="width: 57%"></div>
-              <div class="comp-seg seg-serv" id="segServ" style="width: 29%"></div>
-              <div class="comp-seg seg-fixed" id="segFixed" style="width: 5%"></div>
-              <div class="comp-seg seg-iva" id="segIva" style="width: 9%"></div>
-            </div>
-            <div class="comp-legend">
-              <span class="legend-item"><span class="legend-dot seg-acq"></span>Acquedotto (<span id="legAcq">32,41 €</span>)</span>
-              <span class="legend-item"><span class="legend-dot seg-serv"></span>Fog./Dep./Oneri (<span id="legServ">16,36 €</span>)</span>
-              <span class="legend-item"><span class="legend-dot seg-fixed"></span>Fissi e arr. (<span id="legFixed">2,70 €</span>)</span>
-              <span class="legend-item"><span class="legend-dot seg-iva"></span>IVA (<span id="legIva">5,18 €</span>)</span>
-            </div>
-          </div>
-        </section>
+        <ul class="legend-list" id="compositionLegend"></ul>
+      </section>
 
-        <section class="tile verify-tile" aria-label="Verifica su bolletta precedente">
-          <div class="verify-copy">
-            <strong>Verifica algoritmo su bolletta di riferimento</strong>
-            <span>Carica il periodo 31/08/2026 – 29/11/2026 (90 giorni, 522 → 563 mc, 41 mc).</span>
+      <!-- Tile 4: Quadro di dettaglio -->
+      <section class="tile col-8">
+        <div>
+          <h2 class="tile-title">Quadro di dettaglio</h2>
+          <p class="tile-subtitle">Voci di calcolo con la medesima struttura della bolletta.</p>
+        </div>
+
+        <div class="table-scroll">
+          <table class="detail-table">
+            <thead>
+              <tr>
+                <th>Voce di spesa</th>
+                <th class="num">Q.tà</th>
+                <th class="num">Tariffa (€)</th>
+                <th class="num">Importo (€)</th>
+                <th class="num">IVA</th>
+              </tr>
+            </thead>
+            <tbody id="breakdownBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tile 5: Accordion parametri integrati in calce -->
+      <section class="tile col-12">
+        <details class="param-accordion">
+          <summary>
+            <span>Parametri integrati utilizzati</span>
+            <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+
+          <div class="param-grid">
+            <div class="param-item">
+              <span class="param-name">Quota fissa Acquedotto (IVA 10%)</span>
+              <span class="param-val">0,065463 €/giorno (23,894134 €/anno)</span>
+            </div>
+            <div class="param-item">
+              <span class="param-name">Acquedotto – Tariffa agevolata (IVA 10%)</span>
+              <span class="param-val">1,144691 €/mc (5 mc su 90 gg, pro-rata)</span>
+            </div>
+            <div class="param-item">
+              <span class="param-name">Acquedotto – Tariffa base (IVA 10%)</span>
+              <span class="param-val">1,975516 €/mc (13 mc su 90 gg, pro-rata)</span>
+            </div>
+            <div class="param-item">
+              <span class="param-name">Acquedotto – Prima eccedenza (IVA 10%)</span>
+              <span class="param-val">2,529398 €/mc (consumo restante)</span>
+            </div>
+            <div class="param-item">
+              <span class="param-name">Fognatura (IVA 10%)</span>
+              <span class="param-val">0,121462 €/mc</span>
+            </div>
+            <div class="param-item">
+              <span class="param-name">Depurazione (IVA 10%)</span>
+              <span class="param-val">0,869455 €/mc</span>
+            </div>
+            <div class="param-item">
+              <span class="param-name">Oneri perequazione ARERA (3 servizi, IVA 10%)</span>
+              <span class="param-val">UI1 0,006 + UI2 0,009 + UI3 0,0179 €/mc × 3 (UI4 0,000)</span>
+            </div>
+            <div class="param-item">
+              <span class="param-name">Spese amministrative Art. 55 (IVA 22%)</span>
+              <span class="param-val">0,41 € (imponibile 22%, IVA 0,09 €)</span>
+            </div>
+            <div class="param-item">
+              <span class="param-name">Verifica bolletta di riferimento (31/08 – 29/11/2026)</span>
+              <span class="param-val">90 giorni, 522 → 563 mc (41 mc) = 155,00 €</span>
+            </div>
           </div>
-          <button type="button" class="btn btn-secondary" id="verifyRefBtn">Carica 90 giorni (41 mc)</button>
-        </section>
-      </div>
+          <p class="source-note">Fonte dati: bolletta Sistemi Salerno (periodo 31/08/2026 – 29/11/2026, Delibera EIC n. 53 del 30/10/2026).</p>
+        </details>
+      </section>
     </main>
 
-    <!-- Full-width analytical table -->
-    <section class="tile" aria-labelledby="tableHeading">
-      <div class="table-header-bar">
-        <h2 class="tile-title" id="tableHeading">Quadro di dettaglio analitico</h2>
-        <span class="table-meta" id="tierMeta">Scaglioni pro-rata (32 gg): 2 mc agevolata • 5 mc base</span>
-      </div>
-      <div class="table-scroll">
-        <table class="detail-table">
-          <thead>
-            <tr>
-              <th>Voce</th>
-              <th class="num">Q.tà</th>
-              <th class="num">Tariffa (€)</th>
-              <th class="num">Importo (€)</th>
-              <th class="num">IVA</th>
-            </tr>
-          </thead>
-          <tbody id="breakdownBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Collapsible integrated parameters -->
-    <details class="params-details">
-      <summary class="params-summary">
-        <span>Parametri integrati utilizzati (Delibera EIC n. 53 del 30/10/2026)</span>
-        <span class="params-summary-hint">Mostra / nascondi tariffe</span>
-      </summary>
-      <div class="params-grid">
-        <div class="param-item">
-          <span class="param-name">Quota fissa Acquedotto</span>
-          <span class="param-val">0,065463 €/giorno</span>
-          <span class="param-note">23,894134 €/PDP/anno • IVA 10%</span>
-        </div>
-        <div class="param-item">
-          <span class="param-name">Acquedotto – Scaglioni</span>
-          <span class="param-val">1,144691 / 1,975516 / 2,529398 €/mc</span>
-          <span class="param-note">Agevolata (5 mc/90 gg), Base (13 mc/90 gg), 1ª eccedenza (oltre)</span>
-        </div>
-        <div class="param-item">
-          <span class="param-name">Fognatura</span>
-          <span class="param-val">0,121462 €/mc</span>
-          <span class="param-note">Applicata al consumo totale • IVA 10%</span>
-        </div>
-        <div class="param-item">
-          <span class="param-name">Depurazione</span>
-          <span class="param-val">0,869455 €/mc</span>
-          <span class="param-note">Applicata al consumo totale • IVA 10%</span>
-        </div>
-        <div class="param-item">
-          <span class="param-name">Oneri perequazione ARERA</span>
-          <span class="param-val">0,098700 €/mc</span>
-          <span class="param-note">UI1 0,006 + UI2 0,009 + UI3 0,0179 × 3 servizi (UI4 0,000)</span>
-        </div>
-        <div class="param-item">
-          <span class="param-name">Spese amministrative e arrotondamento</span>
-          <span class="param-val">0,41 € (IVA 22%) • +0,20 € (F.C. IVA)</span>
-          <span class="param-note">Art. 55 REG Utenza e arrotondamento fattura precedente</span>
-        </div>
-      </div>
-    </details>
-
     <footer class="app-footer">
-      <p>Calcolo bottetta acqua - Sistemi Salerno</p>
+      Calcolo bottetta acqua - Sistemi Salerno
     </footer>
   </div>
 
   <api-shim></api-shim>
   <script>
-    (function () {
-      const DEFAULTS = {
-        prevDate: `2026-11-29`,
-        prevReading: 563,
-        currDate: `2026-12-31`,
-        currReading: 578,
-        roundToEuro: false,
-        includePrevRounding: true,
-        includeAdminFee: true
+    const DEFAULTS = {
+      prevDate: `2026-11-29`,
+      prevReading: 563,
+      currDate: `2026-12-31`,
+      currReading: 578,
+      roundToEuro: false,
+      includePrevRounding: true,
+      prevRoundingAmount: 0.20,
+      includeAdminFee: true
+    };
+
+    const LAST_BILL_PRESET = {
+      prevDate: `2026-08-31`,
+      prevReading: 522,
+      currDate: `2026-11-29`,
+      currReading: 563,
+      roundToEuro: true,
+      includePrevRounding: true,
+      prevRoundingAmount: 0.13,
+      includeAdminFee: true
+    };
+
+    const TARIFFS = {
+      quotaFissaGiorno: 0.065463,
+      refDays: 90,
+      refTier1Mc: 5,
+      refTier2Mc: 13,
+      acqTariffa1: 1.144691,
+      acqTariffa2: 1.975516,
+      acqTariffa3: 2.529398,
+      fognatura: 0.121462,
+      depurazione: 0.869455,
+      ui1: 0.006000,
+      ui2: 0.009000,
+      ui3: 0.017900,
+      uiServizi: 3,
+      adminFee: 0.41,
+      adminIva: 0.22,
+      iva10: 0.10
+    };
+
+    let lastCalc = null;
+    let feedbackTimer = null;
+
+    function round2(n) {
+      return Math.round((n + Number.EPSILON) * 100) / 100;
+    }
+
+    function fmtEur(n) {
+      return n.toLocaleString(`it-IT`, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ` €`;
+    }
+
+    function fmtRate(n) {
+      return n.toLocaleString(`it-IT`, { minimumFractionDigits: 6, maximumFractionDigits: 6 });
+    }
+
+    function formatDateIT(isoStr) {
+      if (!isoStr || !isoStr.includes(`-`)) return isoStr || `—`;
+      const parts = isoStr.split(`-`);
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function formatDateDash(isoStr) {
+      if (!isoStr || !isoStr.includes(`-`)) return isoStr || `—`;
+      const parts = isoStr.split(`-`);
+      return `${parts[2]}-${parts[1]}-${parts[0]}`;
+    }
+
+    function daysBetween(startStr, endStr) {
+      if (!startStr || !endStr) return 0;
+      const s = new Date(`${startStr}T00:00:00`);
+      const e = new Date(`${endStr}T00:00:00`);
+      if (Number.isNaN(s.getTime()) || Number.isNaN(e.getTime())) return 0;
+      return Math.round((e - s) / (1000 * 60 * 60 * 24));
+    }
+
+    function getEl(id) {
+      return document.getElementById(id);
+    }
+
+    function showFeedback(text) {
+      const fb = getEl(`saveFeedback`);
+      if (!fb) return;
+      fb.textContent = text;
+      fb.hidden = false;
+      if (feedbackTimer) clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(function () {
+        fb.hidden = true;
+      }, 2800);
+    }
+
+    function readInputs() {
+      const prevDateEl = getEl(`prevDate`);
+      const prevReadEl = getEl(`prevReading`);
+      const currDateEl = getEl(`currDate`);
+      const currReadEl = getEl(`currReading`);
+      const roundEuroEl = getEl(`roundToEuro`);
+      const prevRoundEl = getEl(`includePrevRounding`);
+      const prevRoundAmtEl = getEl(`prevRoundingAmount`);
+      const adminEl = getEl(`includeAdminFee`);
+
+      return {
+        prevDate: prevDateEl ? prevDateEl.value : DEFAULTS.prevDate,
+        prevReading: prevReadEl ? Number(prevReadEl.value) : DEFAULTS.prevReading,
+        currDate: currDateEl ? currDateEl.value : DEFAULTS.currDate,
+        currReading: currReadEl ? Number(currReadEl.value) : DEFAULTS.currReading,
+        roundToEuro: roundEuroEl ? Boolean(roundEuroEl.checked) : DEFAULTS.roundToEuro,
+        includePrevRounding: prevRoundEl ? Boolean(prevRoundEl.checked) : DEFAULTS.includePrevRounding,
+        prevRoundingAmount: prevRoundAmtEl ? Number(prevRoundAmtEl.value) || 0 : DEFAULTS.prevRoundingAmount,
+        includeAdminFee: adminEl ? Boolean(adminEl.checked) : DEFAULTS.includeAdminFee
       };
+    }
 
-      const REF_BILL = {
-        prevDate: `2026-08-31`,
-        prevReading: 522,
-        currDate: `2026-11-29`,
-        currReading: 563,
-        roundToEuro: true,
-        includePrevRounding: true,
-        includeAdminFee: true
+    function writeInputs(cfg) {
+      const prevDateEl = getEl(`prevDate`);
+      const prevReadEl = getEl(`prevReading`);
+      const currDateEl = getEl(`currDate`);
+      const currReadEl = getEl(`currReading`);
+      const roundEuroEl = getEl(`roundToEuro`);
+      const prevRoundEl = getEl(`includePrevRounding`);
+      const prevRoundAmtEl = getEl(`prevRoundingAmount`);
+      const adminEl = getEl(`includeAdminFee`);
+
+      if (prevDateEl) prevDateEl.value = cfg.prevDate;
+      if (prevReadEl) prevReadEl.value = cfg.prevReading;
+      if (currDateEl) currDateEl.value = cfg.currDate;
+      if (currReadEl) currReadEl.value = cfg.currReading;
+      if (roundEuroEl) roundEuroEl.checked = Boolean(cfg.roundToEuro);
+      if (prevRoundEl) prevRoundEl.checked = Boolean(cfg.includePrevRounding);
+      if (prevRoundAmtEl) prevRoundAmtEl.value = Number(cfg.prevRoundingAmount).toFixed(2);
+      if (adminEl) adminEl.checked = Boolean(cfg.includeAdminFee);
+    }
+
+    function updateQuickChips(mc) {
+      const chips = document.querySelectorAll(`.chip-btn`);
+      chips.forEach(function (btn) {
+        const val = Number(btn.getAttribute(`data-mc`));
+        btn.classList.toggle(`active`, val === mc);
+      });
+    }
+
+    function updateLastBillButtonState(cfg) {
+      const btn = getEl(`lastBillBtn`);
+      if (!btn) return;
+      const isLastBill =
+        cfg.prevDate === LAST_BILL_PRESET.prevDate &&
+        cfg.currDate === LAST_BILL_PRESET.currDate &&
+        cfg.prevReading === LAST_BILL_PRESET.prevReading &&
+        cfg.currReading === LAST_BILL_PRESET.currReading;
+      btn.classList.toggle(`is-active-preset`, isLastBill);
+    }
+
+    function applyLastBillPreset() {
+      writeInputs(LAST_BILL_PRESET);
+      calculate();
+      showFeedback(`Impostata ultima fattura (155,00 €).`);
+    }
+
+    function applyQuickMc(mcValue) {
+      const prevReadEl = getEl(`prevReading`);
+      const currReadEl = getEl(`currReading`);
+      if (!prevReadEl || !currReadEl) return;
+      const prevR = Number(prevReadEl.value) || 0;
+      currReadEl.value = prevR + Number(mcValue);
+      calculate();
+    }
+
+    function handleInputChange() {
+      calculate();
+    }
+
+    async function saveParams() {
+      const cfg = readInputs();
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(cfg);
+        } catch (err) {
+          // Ignore host write errors in preview mode
+        }
+      }
+      showFeedback(`Parametri salvati in locale.`);
+    }
+
+    async function resetParams() {
+      writeInputs(DEFAULTS);
+      calculate();
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(DEFAULTS);
+        } catch (err) {
+          // Ignore host write errors in preview mode
+        }
+      }
+      showFeedback(`Ripristinati i valori predefiniti.`);
+    }
+
+    function renderComposition(parts, total) {
+      const denom = total > 0 ? total : 1;
+      const pct = function (v) { return Math.max(0, Math.min(100, (v / denom) * 100)); };
+
+      const segAcq = getEl(`segAcq`);
+      const segDep = getEl(`segDep`);
+      const segFix = getEl(`segFix`);
+      const segOther = getEl(`segOther`);
+      const segIva = getEl(`segIva`);
+
+      if (segAcq) segAcq.style.width = `${pct(parts.acq).toFixed(1)}%`;
+      if (segDep) segDep.style.width = `${pct(parts.dep).toFixed(1)}%`;
+      if (segFix) segFix.style.width = `${pct(parts.fix).toFixed(1)}%`;
+      if (segOther) segOther.style.width = `${pct(parts.other).toFixed(1)}%`;
+      if (segIva) segIva.style.width = `${pct(parts.iva).toFixed(1)}%`;
+
+      const legend = getEl(`compositionLegend`);
+      if (!legend) return;
+
+      const items = [
+        { label: `Acquedotto (scaglioni)`, val: parts.acq, color: `var(--data-1)` },
+        { label: `Depurazione e Fognatura`, val: parts.dep, color: `var(--data-2)` },
+        { label: `Quota fissa (giorni)`, val: parts.fix, color: `var(--data-3)` },
+        { label: `Oneri, spese e arrotond.`, val: parts.other, color: `var(--data-4)` },
+        { label: `Imposte IVA`, val: parts.iva, color: `var(--data-context)` }
+      ];
+
+      legend.innerHTML = items.map(function (item) {
+        const share = total > 0 ? ((item.val / total) * 100).toFixed(1).replace(`.`, `,`) : `0,0`;
+        return `<li class="legend-row">
+          <span class="legend-left">
+            <span class="legend-dot" style="background-color: ${item.color};"></span>
+            <span>${item.label}</span>
+          </span>
+          <span class="legend-val">${fmtEur(item.val)} (${share}%)</span>
+        </li>`;
+      }).join(``);
+    }
+
+    function calculate() {
+      const cfg = readInputs();
+      updateLastBillButtonState(cfg);
+
+      const subtitleEl = getEl(`subtitleText`);
+      if (subtitleEl) {
+        subtitleEl.textContent = `Sistemi Salerno • fino al ${formatDateDash(cfg.currDate)}`;
+      }
+
+      const showPrevEl = getEl(`showPrev`);
+      const showCurrEl = getEl(`showCurr`);
+      const showPeriodEl = getEl(`showPeriod`);
+      const errorBox = getEl(`errorBox`);
+      const resultSection = getEl(`resultSection`);
+
+      const days = daysBetween(cfg.prevDate, cfg.currDate);
+      const mc = round2(cfg.currReading - cfg.prevReading);
+
+      if (showPrevEl) showPrevEl.textContent = `${formatDateIT(cfg.prevDate)} • ${cfg.prevReading} mc`;
+      if (showCurrEl) showCurrEl.textContent = `${formatDateIT(cfg.currDate)} • ${cfg.currReading} mc`;
+      if (showPeriodEl) {
+        showPeriodEl.textContent = days > 0 && mc >= 0 ? `${days} giorni • ${mc} mc` : `Controlla date o letture`;
+      }
+
+      if (Number.isNaN(cfg.prevReading) || Number.isNaN(cfg.currReading) || mc < 0) {
+        if (errorBox) {
+          errorBox.textContent = `La lettura attuale (${cfg.currReading} mc) non può essere inferiore alla lettura precedente (${cfg.prevReading} mc). Aumenta la lettura attuale o correggi quella precedente.`;
+          errorBox.hidden = false;
+        }
+        if (resultSection) resultSection.style.opacity = `0.45`;
+        return;
+      }
+
+      if (days <= 0) {
+        if (errorBox) {
+          errorBox.textContent = `La data lettura attuale deve essere successiva alla data lettura precedente (intervallo attuale: ${days} giorni).`;
+          errorBox.hidden = false;
+        }
+        if (resultSection) resultSection.style.opacity = `0.45`;
+        return;
+      }
+
+      if (errorBox) errorBox.hidden = true;
+      if (resultSection) resultSection.style.opacity = `1`;
+
+      updateQuickChips(mc);
+
+      const qfNet = round2(TARIFFS.quotaFissaGiorno * days);
+
+      const limit1 = Math.round((TARIFFS.refTier1Mc * days) / TARIFFS.refDays);
+      const limit2 = Math.round((TARIFFS.refTier2Mc * days) / TARIFFS.refDays);
+      const q1 = Math.min(mc, limit1);
+      const q2 = Math.min(Math.max(0, mc - q1), limit2);
+      const q3 = Math.max(0, mc - q1 - q2);
+
+      const acq1 = round2(q1 * TARIFFS.acqTariffa1);
+      const acq2 = round2(q2 * TARIFFS.acqTariffa2);
+      const acq3 = round2(q3 * TARIFFS.acqTariffa3);
+      const acqTot = round2(acq1 + acq2 + acq3);
+
+      const fog = round2(mc * TARIFFS.fognatura);
+      const dep = round2(mc * TARIFFS.depurazione);
+
+      const ui1 = round2(mc * TARIFFS.ui1);
+      const ui2 = round2(mc * TARIFFS.ui2);
+      const ui3 = round2(mc * TARIFFS.ui3);
+      const uiSub = round2(ui1 + ui2 + ui3);
+      const uiTot = round2(uiSub * TARIFFS.uiServizi);
+
+      const imponibile10 = round2(qfNet + acqTot + fog + dep + uiTot);
+      const iva10 = round2(imponibile10 * TARIFFS.iva10);
+
+      const adminNet = cfg.includeAdminFee ? TARIFFS.adminFee : 0;
+      const adminIva = cfg.includeAdminFee ? round2(adminNet * TARIFFS.adminIva) : 0;
+
+      const prevRound = cfg.includePrevRounding ? round2(cfg.prevRoundingAmount) : 0;
+      const imponibileTot = round2(imponibile10 + adminNet);
+      const ivaTot = round2(iva10 + adminIva);
+
+      let total = round2(imponibileTot + ivaTot + prevRound);
+      let currRound = 0;
+      if (cfg.roundToEuro) {
+        const rounded = Math.round(total);
+        currRound = round2(rounded - total);
+        total = rounded;
+      }
+
+      const fixedGross = round2(qfNet * (1 + TARIFFS.iva10));
+      const varNet = round2(acqTot + fog + dep + uiTot);
+      const varGross = round2(varNet * (1 + TARIFFS.iva10));
+
+      const totalEl = getEl(`totalAmount`);
+      const heroCapEl = getEl(`heroPeriodCaption`);
+      const badgeMcEl = getEl(`badgeMc`);
+      const badgeDaysEl = getEl(`badgeDays`);
+      const badgeDailyEl = getEl(`badgeDailyRate`);
+      const fixedGrossEl = getEl(`fixedGross`);
+      const fixedNetSubEl = getEl(`fixedNetSub`);
+      const varGrossEl = getEl(`varGross`);
+      const varNetSubEl = getEl(`varNetSub`);
+      const impEl = getEl(`imponibileVal`);
+      const adminSubEl = getEl(`adminSub`);
+      const ivaValEl = getEl(`ivaVal`);
+      const ivaSubEl = getEl(`ivaSub`);
+
+      if (totalEl) totalEl.textContent = fmtEur(total);
+      if (heroCapEl) heroCapEl.textContent = `${days} giorni • ${mc} mc calcolati`;
+      if (badgeMcEl) badgeMcEl.textContent = String(mc);
+      if (badgeDaysEl) badgeDaysEl.textContent = String(days);
+      if (badgeDailyEl) {
+        const daily = (mc / days).toLocaleString(`it-IT`, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+        badgeDailyEl.textContent = `${daily} mc/giorno`;
+      }
+      if (fixedGrossEl) fixedGrossEl.textContent = fmtEur(fixedGross);
+      if (fixedNetSubEl) fixedNetSubEl.textContent = `Imponibile ${fmtEur(qfNet)} + IVA 10%`;
+      if (varGrossEl) varGrossEl.textContent = fmtEur(varGross);
+      if (varNetSubEl) varNetSubEl.textContent = `Imponibile ${fmtEur(varNet)} + IVA 10%`;
+      if (impEl) impEl.textContent = fmtEur(imponibileTot);
+      if (adminSubEl) {
+        adminSubEl.textContent = cfg.includeAdminFee ? `Incl. Art. 55: ${fmtEur(adminNet)}` : `Escl. spese amm.`;
+      }
+      if (ivaValEl) ivaValEl.textContent = fmtEur(ivaTot);
+      if (ivaSubEl) {
+        const fcTot = round2(prevRound + currRound);
+        ivaSubEl.textContent = fcTot !== 0 ? `F.C. IVA: ${fmtEur(fcTot)}` : `IVA 10% + IVA 22%`;
+      }
+
+      const rows = [
+        [`Quota fissa Acquedotto`, `${days} gg`, fmtRate(TARIFFS.quotaFissaGiorno), fmtEur(qfNet), `10%`, ``],
+        [`Acquedotto – Agevolata`, `${q1} mc`, fmtRate(TARIFFS.acqTariffa1), fmtEur(acq1), `10%`, ``],
+        [`Acquedotto – Base`, `${q2} mc`, fmtRate(TARIFFS.acqTariffa2), fmtEur(acq2), `10%`, ``],
+        [`Acquedotto – 1ª eccedenza`, `${q3} mc`, fmtRate(TARIFFS.acqTariffa3), fmtEur(acq3), `10%`, ``],
+        [`Fognatura`, `${mc} mc`, fmtRate(TARIFFS.fognatura), fmtEur(fog), `10%`, ``],
+        [`Depurazione`, `${mc} mc`, fmtRate(TARIFFS.depurazione), fmtEur(dep), `10%`, ``],
+        [`Oneri perequazione (UI1+UI2+UI3 × 3)`, `${mc} mc`, fmtRate((TARIFFS.ui1 + TARIFFS.ui2 + TARIFFS.ui3) * 3), fmtEur(uiTot), `10%`, ``]
+      ];
+
+      if (cfg.includeAdminFee) {
+        rows.push([`Addebiti diversi (Spese amm. Art. 55)`, `1`, fmtRate(adminNet), fmtEur(adminNet), `22%`, ``]);
+      }
+      if (cfg.includePrevRounding && prevRound !== 0) {
+        rows.push([`Arrotondamento precedente`, `—`, `—`, fmtEur(prevRound), `0%`, ``]);
+      }
+      if (cfg.roundToEuro && currRound !== 0) {
+        rows.push([`Arrotondamento attuale`, `—`, `—`, fmtEur(currRound), `0%`, ``]);
+      }
+
+      rows.push([`Imponibile totale`, `—`, `—`, fmtEur(imponibileTot), `—`, `is-subtotal`]);
+      rows.push([`Aliquota IVA 10%`, `—`, `—`, fmtEur(iva10), `10%`, `is-subtotal`]);
+      if (adminIva > 0) {
+        rows.push([`Aliquota IVA 22%`, `—`, `—`, fmtEur(adminIva), `22%`, `is-subtotal`]);
+      }
+      rows.push([`Totale`, `—`, `—`, fmtEur(total), `—`, `is-total`]);
+
+      const tbody = getEl(`breakdownBody`);
+      if (tbody) {
+        tbody.innerHTML = rows.map(function (r) {
+          return `<tr class="${r[5]}">
+            <td>${r[0]}</td>
+            <td class="num">${r[1]}</td>
+            <td class="num">${r[2]}</td>
+            <td class="num">${r[3]}</td>
+            <td class="num">${r[4]}</td>
+          </tr>`;
+        }).join(``);
+      }
+
+      renderComposition({
+        acq: acqTot,
+        dep: round2(fog + dep),
+        fix: qfNet,
+        other: round2(uiTot + adminNet + prevRound + currRound),
+        iva: ivaTot
+      }, total);
+
+      lastCalc = {
+        prevDate: cfg.prevDate,
+        currDate: cfg.currDate,
+        prevReading: cfg.prevReading,
+        currReading: cfg.currReading,
+        days: days,
+        mc: mc,
+        rows: rows,
+        total: total
       };
+    }
 
-      const TARIFFS = {
-        quotaFissaGiorno: 0.065463,
-        tier1Ref90: 5,
-        tier2Ref90: 13,
-        acqTariffa1: 1.144691,
-        acqTariffa2: 1.975516,
-        acqTariffa3: 2.529398,
-        fognatura: 0.121462,
-        depurazione: 0.869455,
-        ui1: 0.006000,
-        ui2: 0.009000,
-        ui3: 0.017900,
-        uiServizi: 3,
-        adminFee: 0.41,
-        adminIva: 0.22,
-        iva10: 0.10,
-        prevRounding: 0.20
-      };
+    function toPdfAscii(str) {
+      return String(str)
+        .replace(/€/g, `EUR`)
+        .replace(/•/g, `-`)
+        .replace(/—/g, `-`)
+        .replace(/–/g, `-`)
+        .replace(/ª/g, `a`)
+        .replace(/[àá]/g, `a'`)
+        .replace(/[èé]/g, `e'`)
+        .replace(/[ìí]/g, `i'`)
+        .replace(/[òó]/g, `o'`)
+        .replace(/[ùú]/g, `u'`)
+        .replace(/[^\x20-\x7E]/g, ``)
+        .replace(/\\/g, `\\\\`)
+        .replace(/\(/g, `\\(`)
+        .replace(/\)/g, `\\)`);
+    }
 
-      const el = {
-        subtitleText: document.getElementById(`subtitleText`),
-        prevDate: document.getElementById(`prevDate`),
-        prevReading: document.getElementById(`prevReading`),
-        currDate: document.getElementById(`currDate`),
-        currReading: document.getElementById(`currReading`),
-        summaryPrev: document.getElementById(`summaryPrev`),
-        summaryCurr: document.getElementById(`summaryCurr`),
-        summaryPeriod: document.getElementById(`summaryPeriod`),
-        roundToEuro: document.getElementById(`roundToEuro`),
-        includePrevRounding: document.getElementById(`includePrevRounding`),
-        includeAdminFee: document.getElementById(`includeAdminFee`),
-        saveParamsBtn: document.getElementById(`saveParamsBtn`),
-        pdfBtn: document.getElementById(`pdfBtn`),
-        resetParamsBtn: document.getElementById(`resetParamsBtn`),
-        verifyRefBtn: document.getElementById(`verifyRefBtn`),
-        statusBanner: document.getElementById(`statusBanner`),
-        errorBanner: document.getElementById(`errorBanner`),
-        heroTile: document.getElementById(`heroTile`),
-        heroTotalValue: document.getElementById(`heroTotalValue`),
-        pillDays: document.getElementById(`pillDays`),
-        pillMc: document.getElementById(`pillMc`),
-        fixedGrossVal: document.getElementById(`fixedGrossVal`),
-        fixedNetCaption: document.getElementById(`fixedNetCaption`),
-        varGrossVal: document.getElementById(`varGrossVal`),
-        varNetCaption: document.getElementById(`varNetCaption`),
-        imponibileVal: document.getElementById(`imponibileVal`),
-        imponibileCaption: document.getElementById(`imponibileCaption`),
-        ivaTotVal: document.getElementById(`ivaTotVal`),
-        ivaBreakdownCaption: document.getElementById(`ivaBreakdownCaption`),
-        segAcq: document.getElementById(`segAcq`),
-        segServ: document.getElementById(`segServ`),
-        segFixed: document.getElementById(`segFixed`),
-        segIva: document.getElementById(`segIva`),
-        legAcq: document.getElementById(`legAcq`),
-        legServ: document.getElementById(`legServ`),
-        legFixed: document.getElementById(`legFixed`),
-        legIva: document.getElementById(`legIva`),
-        tierMeta: document.getElementById(`tierMeta`),
-        breakdownBody: document.getElementById(`breakdownBody`),
-        chips: document.querySelectorAll(`.chip-btn`)
-      };
+    function padRight(str, len) {
+      const s = String(str);
+      return s.length >= len ? s.slice(0, len) : s + ` `.repeat(len - s.length);
+    }
 
-      let lastCalc = null;
-      let statusTimer = null;
+    function padLeft(str, len) {
+      const s = String(str);
+      return s.length >= len ? s.slice(0, len) : ` `.repeat(len - s.length) + s;
+    }
 
-      function round2(n) {
-        return Math.round((n + Number.EPSILON) * 100) / 100;
-      }
+    function generateSummaryPdf() {
+      if (!lastCalc) return;
+      const lines = [
+        `CALCOLO BOTTETTA ACQUA - RIEPILOGO`,
+        `Sistemi Salerno - fino al ${formatDateDash(lastCalc.currDate)}`,
+        `Periodo: ${formatDateIT(lastCalc.prevDate)} -> ${formatDateIT(lastCalc.currDate)} (${lastCalc.days} giorni)`,
+        `Letture: ${lastCalc.prevReading} mc -> ${lastCalc.currReading} mc (Consumo: ${lastCalc.mc} mc)`,
+        `----------------------------------------------------------------------`,
+        `${padRight(`Voce di spesa`, 36)} ${padLeft(`Q.ta`, 8)} ${padLeft(`Importo`, 14)} ${padLeft(`IVA`, 6)}`,
+        `----------------------------------------------------------------------`
+      ];
 
-      function fmtEur(n) {
-        return `${n.toLocaleString(`it-IT`, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
-      }
-
-      function fmtEurAscii(n) {
-        return `${n.toFixed(2).replace(`.`, `,`)} EUR`;
-      }
-
-      function fmtRate(n) {
-        return n.toLocaleString(`it-IT`, { minimumFractionDigits: 6, maximumFractionDigits: 6 });
-      }
-
-      function formatDateSlash(iso) {
-        if (!iso || !iso.includes(`-`)) return `--/--/----`;
-        const parts = iso.split(`-`);
-        return `${parts[2]}/${parts[1]}/${parts[0]}`;
-      }
-
-      function formatDateDash(iso) {
-        if (!iso || !iso.includes(`-`)) return `--/--/----`;
-        const parts = iso.split(`-`);
-        return `${parts[2]}-${parts[1]}-${parts[0]}`;
-      }
-
-      function daysBetween(startIso, endIso) {
-        if (!startIso || !endIso) return -1;
-        const s = new Date(`${startIso}T00:00:00`);
-        const e = new Date(`${endIso}T00:00:00`);
-        if (Number.isNaN(s.getTime()) || Number.isNaN(e.getTime())) return -1;
-        return Math.round((e - s) / 86400000);
-      }
-
-      function showStatus(msg) {
-        if (!el.statusBanner) return;
-        el.statusBanner.textContent = msg;
-        if (statusTimer) clearTimeout(statusTimer);
-        statusTimer = setTimeout(function () {
-          if (el.statusBanner) el.statusBanner.textContent = ``;
-        }, 3000);
-      }
-
-      function applyParamsToInputs(p) {
-        if (el.prevDate) el.prevDate.value = p.prevDate || DEFAULTS.prevDate;
-        if (el.prevReading) el.prevReading.value = p.prevReading ?? DEFAULTS.prevReading;
-        if (el.currDate) el.currDate.value = p.currDate || DEFAULTS.currDate;
-        if (el.currReading) el.currReading.value = p.currReading ?? DEFAULTS.currReading;
-        if (el.roundToEuro) el.roundToEuro.checked = Boolean(p.roundToEuro);
-        if (el.includePrevRounding) el.includePrevRounding.checked = Boolean(p.includePrevRounding);
-        if (el.includeAdminFee) el.includeAdminFee.checked = Boolean(p.includeAdminFee);
-      }
-
-      function readInputs() {
-        return {
-          prevDate: el.prevDate ? el.prevDate.value : DEFAULTS.prevDate,
-          prevReading: el.prevReading ? Number(el.prevReading.value) : DEFAULTS.prevReading,
-          currDate: el.currDate ? el.currDate.value : DEFAULTS.currDate,
-          currReading: el.currReading ? Number(el.currReading.value) : DEFAULTS.currReading,
-          roundToEuro: el.roundToEuro ? el.roundToEuro.checked : false,
-          includePrevRounding: el.includePrevRounding ? el.includePrevRounding.checked : true,
-          includeAdminFee: el.includeAdminFee ? el.includeAdminFee.checked : true
-        };
-      }
-
-      function updateActiveChip(mc) {
-        el.chips.forEach(function (btn) {
-          const val = Number(btn.getAttribute(`data-mc`));
-          btn.classList.toggle(`is-active`, val === mc);
-        });
-      }
-
-      function calculate() {
-        const inp = readInputs();
-        const days = daysBetween(inp.prevDate, inp.currDate);
-        const mc = inp.currReading - inp.prevReading;
-
-        if (el.subtitleText) {
-          el.subtitleText.textContent = `Sistemi Salerno • fino al ${formatDateDash(inp.currDate)}`;
+      lastCalc.rows.forEach(function (r) {
+        const cleanName = toPdfAscii(r[0]).replace(/\\/g, ``);
+        const cleanQty = toPdfAscii(r[1]).replace(/\\/g, ``);
+        const cleanAmt = toPdfAscii(r[3]).replace(/\\/g, ``);
+        const cleanIva = toPdfAscii(r[4]).replace(/\\/g, ``);
+        if (r[5] === `is-total`) {
+          lines.push(`----------------------------------------------------------------------`);
         }
-        if (el.summaryPrev) {
-          el.summaryPrev.textContent = `${formatDateSlash(inp.prevDate)} • ${Number.isFinite(inp.prevReading) ? inp.prevReading : 0} mc`;
+        lines.push(`${padRight(cleanName, 36)} ${padLeft(cleanQty, 8)} ${padLeft(cleanAmt, 14)} ${padLeft(cleanIva, 6)}`);
+      });
+
+      lines.push(`----------------------------------------------------------------------`);
+      lines.push(`Calcolo bottetta acqua - Sistemi Salerno`);
+
+      let stream = `BT\n/F1 12 Tf\n42 785 Td\n15 TL\n`;
+      lines.forEach(function (line, idx) {
+        const safeLine = toPdfAscii(line);
+        if (idx === 0) {
+          stream += `(${safeLine}) Tj T*\n/F1 9 Tf\n`;
+        } else {
+          stream += `(${safeLine}) Tj T*\n`;
         }
-        if (el.summaryCurr) {
-          el.summaryCurr.textContent = `${formatDateSlash(inp.currDate)} • ${Number.isFinite(inp.currReading) ? inp.currReading : 0} mc`;
-        }
-        if (el.summaryPeriod) {
-          const dLabel = days > 0 ? `${days} giorni` : `Data non valida`;
-          const mLabel = Number.isFinite(mc) && mc >= 0 ? `${mc} mc` : `--`;
-          el.summaryPeriod.textContent = `${dLabel} • ${mLabel}`;
-        }
+      });
+      stream += `ET`;
 
-        if (!Number.isFinite(inp.prevReading) || !Number.isFinite(inp.currReading) || inp.prevReading < 0 || mc < 0) {
-          if (el.errorBanner) {
-            el.errorBanner.textContent = `La lettura attuale deve essere maggiore o uguale alla lettura precedente.`;
-            el.errorBanner.hidden = false;
-          }
-          if (el.heroTile) el.heroTile.classList.add(`is-invalid`);
-          if (el.pdfBtn) el.pdfBtn.disabled = true;
-          lastCalc = null;
-          return;
-        }
+      const objects = [
+        `1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj`,
+        `2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj`,
+        `3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj`,
+        `4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj`,
+        `5 0 obj << /Length ${stream.length} >> stream\n${stream}\nendstream endobj`
+      ];
 
-        if (days <= 0) {
-          if (el.errorBanner) {
-            el.errorBanner.textContent = `La data della lettura attuale deve essere successiva alla data precedente.`;
-            el.errorBanner.hidden = false;
-          }
-          if (el.heroTile) el.heroTile.classList.add(`is-invalid`);
-          if (el.pdfBtn) el.pdfBtn.disabled = true;
-          lastCalc = null;
-          return;
-        }
-
-        if (el.errorBanner) el.errorBanner.hidden = true;
-        if (el.heroTile) el.heroTile.classList.remove(`is-invalid`);
-        if (el.pdfBtn) el.pdfBtn.disabled = false;
-
-        updateActiveChip(mc);
-
-        // 1. Quota fissa (solo giorni)
-        const qfNet = round2(days * TARIFFS.quotaFissaGiorno);
-
-        // 2. Acquedotto a scaglioni pro-rata (riferimento 90 giorni: 5 mc agevolata, 13 mc base)
-        const limit1 = Math.round((TARIFFS.tier1Ref90 * days) / 90);
-        const limit2 = Math.round((TARIFFS.tier2Ref90 * days) / 90);
-        const q1 = Math.min(mc, limit1);
-        const q2 = Math.min(Math.max(0, mc - q1), limit2);
-        const q3 = Math.max(0, mc - q1 - q2);
-
-        const acq1 = round2(q1 * TARIFFS.acqTariffa1);
-        const acq2 = round2(q2 * TARIFFS.acqTariffa2);
-        const acq3 = round2(q3 * TARIFFS.acqTariffa3);
-        const acqTot = round2(acq1 + acq2 + acq3);
-
-        // 3. Fognatura e Depurazione
-        const fog = round2(mc * TARIFFS.fognatura);
-        const dep = round2(mc * TARIFFS.depurazione);
-
-        // 4. Oneri di perequazione ARERA (UI1+UI2+UI3 x 3 servizi)
-        const ui1 = round2(mc * TARIFFS.ui1);
-        const ui2 = round2(mc * TARIFFS.ui2);
-        const ui3 = round2(mc * TARIFFS.ui3);
-        const uiPerServ = round2(ui1 + ui2 + ui3);
-        const uiTot = round2(uiPerServ * TARIFFS.uiServizi);
-        const uiCombinedRate = (TARIFFS.ui1 + TARIFFS.ui2 + TARIFFS.ui3) * TARIFFS.uiServizi;
-
-        // 5. Imponibili e IVA
-        const imponibile10 = round2(qfNet + acqTot + fog + dep + uiTot);
-        const iva10 = round2(imponibile10 * TARIFFS.iva10);
-
-        const adminNet = inp.includeAdminFee ? TARIFFS.adminFee : 0;
-        const adminIva = inp.includeAdminFee ? round2(adminNet * TARIFFS.adminIva) : 0;
-
-        const prevRound = inp.includePrevRounding ? TARIFFS.prevRounding : 0;
-        const imponibileTot = round2(imponibile10 + adminNet);
-        const ivaTot = round2(iva10 + adminIva);
-
-        let total = round2(imponibileTot + ivaTot + prevRound);
-        let currRound = 0;
-        if (inp.roundToEuro) {
-          const rounded = Math.round(total);
-          currRound = round2(rounded - total);
-          total = rounded;
-        }
-
-        const fixedGross = round2(qfNet * (1 + TARIFFS.iva10));
-        const varNet = round2(acqTot + fog + dep + uiTot);
-        const varGross = round2(varNet * (1 + TARIFFS.iva10));
-
-        // Update Hero UI
-        if (el.heroTotalValue) el.heroTotalValue.textContent = fmtEur(total);
-        if (el.pillDays) el.pillDays.textContent = `${days} giorni`;
-        if (el.pillMc) el.pillMc.textContent = `${mc} mc`;
-
-        if (el.fixedGrossVal) el.fixedGrossVal.textContent = fmtEur(fixedGross);
-        if (el.fixedNetCaption) el.fixedNetCaption.textContent = `Imponibile ${fmtEur(qfNet)} + IVA 10%`;
-        if (el.varGrossVal) el.varGrossVal.textContent = fmtEur(varGross);
-        if (el.varNetCaption) el.varNetCaption.textContent = `Imponibile ${fmtEur(varNet)} + IVA 10%`;
-        if (el.imponibileVal) el.imponibileVal.textContent = fmtEur(imponibileTot);
-        if (el.imponibileCaption) {
-          el.imponibileCaption.textContent = inp.includeAdminFee ? `IVA 10% (${fmtEur(imponibile10)}) + 22% (${fmtEur(adminNet)})` : `Solo imponibile IVA 10%`;
-        }
-        if (el.ivaTotVal) el.ivaTotVal.textContent = fmtEur(ivaTot);
-        if (el.ivaBreakdownCaption) {
-          el.ivaBreakdownCaption.textContent = inp.includeAdminFee
-            ? `10%: ${fmtEur(iva10)} • 22%: ${fmtEur(adminIva)}`
-            : `10%: ${fmtEur(iva10)}`;
-        }
-
-        // Update composition bar
-        const servNet = round2(fog + dep + uiTot);
-        const fixedAndOther = Math.max(0, round2(qfNet + adminNet + prevRound + currRound));
-        const barBase = Math.max(0.01, acqTot + servNet + fixedAndOther + ivaTot);
-        if (el.segAcq) el.segAcq.style.width = `${(acqTot / barBase) * 100}%`;
-        if (el.segServ) el.segServ.style.width = `${(servNet / barBase) * 100}%`;
-        if (el.segFixed) el.segFixed.style.width = `${(fixedAndOther / barBase) * 100}%`;
-        if (el.segIva) el.segIva.style.width = `${(ivaTot / barBase) * 100}%`;
-
-        if (el.legAcq) el.legAcq.textContent = fmtEur(acqTot);
-        if (el.legServ) el.legServ.textContent = fmtEur(servNet);
-        if (el.legFixed) el.legFixed.textContent = fmtEur(round2(qfNet + adminNet + prevRound + currRound));
-        if (el.legIva) el.legIva.textContent = fmtEur(ivaTot);
-
-        if (el.tierMeta) {
-          el.tierMeta.textContent = `Scaglioni pro-rata (${days} gg): ${limit1} mc agevolata • ${limit2} mc base`;
-        }
-
-        // Build detail table rows
-        const rows = [
-          { label: `Quota fissa Acquedotto (giorni)`, qty: `${days} gg`, rate: fmtRate(TARIFFS.quotaFissaGiorno), val: qfNet, iva: `10%`, cls: `` },
-          { label: `Acquedotto agevolata`, qty: `${q1} mc`, rate: fmtRate(TARIFFS.acqTariffa1), val: acq1, iva: `10%`, cls: `` },
-          { label: `Acquedotto base`, qty: `${q2} mc`, rate: fmtRate(TARIFFS.acqTariffa2), val: acq2, iva: `10%`, cls: `` },
-          { label: `Acquedotto 1ª eccedenza`, qty: `${q3} mc`, rate: fmtRate(TARIFFS.acqTariffa3), val: acq3, iva: `10%`, cls: `` },
-          { label: `Fognatura`, qty: `${mc} mc`, rate: fmtRate(TARIFFS.fognatura), val: fog, iva: `10%`, cls: `` },
-          { label: `Depurazione`, qty: `${mc} mc`, rate: fmtRate(TARIFFS.depurazione), val: dep, iva: `10%`, cls: `` },
-          { label: `Oneri perequazione ARERA (UI1+UI2+UI3 × 3 servizi)`, qty: `${mc} mc`, rate: fmtRate(uiCombinedRate), val: uiTot, iva: `10%`, cls: `` }
-        ];
-
-        if (inp.includeAdminFee) {
-          rows.push({ label: `Addebiti/accrediti diversi (Art. 55)`, qty: `1`, rate: fmtRate(adminNet), val: adminNet, iva: `22%`, cls: `` });
-        }
-        if (inp.includePrevRounding) {
-          rows.push({ label: `Arrotondamento precedente`, qty: `—`, rate: `—`, val: prevRound, iva: `0%`, cls: `` });
-        }
-        if (inp.roundToEuro && currRound !== 0) {
-          rows.push({ label: `Arrotondamento attuale`, qty: `—`, rate: `—`, val: currRound, iva: `0%`, cls: `` });
-        }
-
-        rows.push({ label: `Imponibile`, qty: `—`, rate: `—`, val: imponibileTot, iva: `—`, cls: `row-subtotal` });
-        rows.push({ label: `Aliquota IVA 10%`, qty: `${fmtEur(imponibile10)}`, rate: `10%`, val: iva10, iva: `10%`, cls: `row-subtotal` });
-        if (inp.includeAdminFee) {
-          rows.push({ label: `Aliquota IVA 22%`, qty: `${fmtEur(adminNet)}`, rate: `22%`, val: adminIva, iva: `22%`, cls: `row-subtotal` });
-        }
-        rows.push({ label: `Totale documento`, qty: `—`, rate: `—`, val: total, iva: `—`, cls: `row-total` });
-
-        if (el.breakdownBody) {
-          el.breakdownBody.innerHTML = rows.map(function (r) {
-            return `<tr class="${r.cls}"><td>${r.label}</td><td class="num">${r.qty}</td><td class="num">${r.rate}</td><td class="num">${fmtEur(r.val)}</td><td class="num">${r.iva}</td></tr>`;
-          }).join(``);
-        }
-
-        lastCalc = {
-          prevDate: inp.prevDate,
-          currDate: inp.currDate,
-          prevReading: inp.prevReading,
-          currReading: inp.currReading,
-          days: days,
-          mc: mc,
-          rows: rows,
-          total: total
-        };
+      let pdf = `%PDF-1.4\n`;
+      const offsets = [0];
+      objects.forEach(function (obj) {
+        offsets.push(pdf.length);
+        pdf += obj + `\n`;
+      });
+      const xrefPos = pdf.length;
+      pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+      for (let i = 1; i <= objects.length; i++) {
+        pdf += String(offsets[i]).padStart(10, `0`) + ` 00000 n \n`;
       }
+      pdf += `trailer << /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
 
-      async function saveParams() {
-        const state = readInputs();
-        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-          try {
-            await window.notebookAppApi.setAppState(state);
-            showStatus(`Parametri salvati in locale.`);
-            return;
-          } catch (err) {
-            showStatus(`Impossibile salvare i parametri al momento.`);
-            return;
-          }
-        }
-        showStatus(`Parametri aggiornati nella sessione corrente.`);
-      }
-
-      async function resetDefaults() {
-        applyParamsToInputs(DEFAULTS);
-        calculate();
-        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-          try {
-            await window.notebookAppApi.setAppState(DEFAULTS);
-          } catch (err) {
-            // ignore
-          }
-        }
-        showStatus(`Parametri predefiniti ripristinati.`);
-      }
-
-      function loadReferenceBill() {
-        applyParamsToInputs(REF_BILL);
-        calculate();
-        showStatus(`Caricati i dati della fattura di riferimento (90 giorni, 41 mc).`);
-      }
-
-      function toAsciiSafe(str) {
-        return String(str)
-          .replace(/€/g, `EUR`)
-          .replace(/ª/g, `a`)
-          .replace(/×/g, `x`)
-          .replace(/•/g, `-`)
-          .replace(/—/g, `-`)
-          .replace(/→/g, `->`)
-          .replace(/[àá]/g, `a`)
-          .replace(/[èé]/g, `e`)
-          .replace(/[ìí]/g, `i`)
-          .replace(/[òó]/g, `o`)
-          .replace(/[ùú]/g, `u`)
-          .replace(/[^\x20-\x7E]/g, ` `);
-      }
-
-      function padRight(s, len) {
-        const str = toAsciiSafe(s);
-        return str.length >= len ? str.slice(0, len) : str + ` `.repeat(len - str.length);
-      }
-
-      function padLeft(s, len) {
-        const str = toAsciiSafe(s);
-        return str.length >= len ? str.slice(0, len) : ` `.repeat(len - str.length) + str;
-      }
-
-      function generateSummaryPdf() {
-        if (!lastCalc) return;
-        const esc = function (s) {
-          return toAsciiSafe(s).replace(/\\/g, `\\\\`).replace(/\(/g, `\\(`).replace(/\)/g, `\\)`);
-        };
-
-        const sep = `-`.repeat(88);
-        const lines = [
-          `CALCOLO BOTTETTA ACQUA - RIEPILOGO CALCOLATO`,
-          `Sistemi Salerno Servizi Idrici S.p.A. - fino al ${formatDateDash(lastCalc.currDate)}`,
-          sep,
-          `Periodo: ${formatDateSlash(lastCalc.prevDate)} -> ${formatDateSlash(lastCalc.currDate)} (${lastCalc.days} giorni)`,
-          `Letture: ${lastCalc.prevReading} mc -> ${lastCalc.currReading} mc (Consumo totale: ${lastCalc.mc} mc)`,
-          sep,
-          `${padRight(`Voce`, 50)} ${padLeft(`Q.ta`, 9)} ${padLeft(`Tariffa`, 10)} ${padLeft(`Importo`, 11)} ${padLeft(`IVA`, 4)}`,
-          sep
-        ];
-
-        lastCalc.rows.forEach(function (r) {
-          const isTotal = r.cls === `row-total`;
-          if (isTotal) {
-            lines.push(sep);
-          }
-          const line = `${padRight(r.label, 50)} ${padLeft(r.qty, 9)} ${padLeft(r.rate, 10)} ${padLeft(fmtEurAscii(r.val), 11)} ${padLeft(r.iva, 4)}`;
-          lines.push(line);
-        });
-
-        lines.push(sep);
-        lines.push(`Delibera EIC n. 53 del 30/10/2026 - Calcolo bottetta acqua - Sistemi Salerno`);
-
-        let stream = `BT\n/F1 12 Tf\n36 790 Td\n14 TL\n`;
-        lines.forEach(function (line, idx) {
-          if (idx === 0) {
-            stream += `/F1 12 Tf (${esc(line)}) Tj T*\n/F1 8.5 Tf\n`;
-          } else {
-            stream += `(${esc(line)}) Tj T*\n`;
-          }
-        });
-        stream += `ET`;
-
-        const objects = [
-          `1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj`,
-          `2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj`,
-          `3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj`,
-          `4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj`,
-          `5 0 obj << /Length ${stream.length} >> stream\n${stream}\nendstream endobj`
-        ];
-
-        let pdf = `%PDF-1.4\n`;
-        const offsets = [0];
-        objects.forEach(function (obj) {
-          offsets.push(pdf.length);
-          pdf += `${obj}\n`;
-        });
-        const xrefPos = pdf.length;
-        pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
-        for (let i = 1; i <= objects.length; i++) {
-          pdf += `${String(offsets[i]).padStart(10, `0`)} 00000 n \n`;
-        }
-        pdf += `trailer << /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
-
+      try {
         const blob = new Blob([pdf], { type: `application/pdf` });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement(`a`);
-        a.href = url;
-        a.download = `riepilogo-bolletta-acqua-${lastCalc.currDate}.pdf`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(function () {
-          URL.revokeObjectURL(url);
-        }, 2000);
-        showStatus(`PDF riassuntivo generato (${a.download}).`);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `riepilogo-bolletta-acqua-${lastCalc.currDate}.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2500);
+        showFeedback(`PDF riassuntivo generato.`);
+      } catch (err) {
+        showFeedback(`PDF pronto tramite stampa del browser.`);
       }
+    }
 
-      async function init() {
-        let initialParams = DEFAULTS;
-        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-          try {
-            const saved = await window.notebookAppApi.getAppState();
-            if (saved && typeof saved === `object`) {
-              initialParams = { ...DEFAULTS, ...saved };
-            }
-          } catch (err) {
-            initialParams = DEFAULTS;
+    async function initApp() {
+      writeInputs(DEFAULTS);
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            writeInputs({
+              prevDate: saved.prevDate || DEFAULTS.prevDate,
+              prevReading: saved.prevReading !== undefined ? Number(saved.prevReading) : DEFAULTS.prevReading,
+              currDate: saved.currDate || DEFAULTS.currDate,
+              currReading: saved.currReading !== undefined ? Number(saved.currReading) : DEFAULTS.currReading,
+              roundToEuro: saved.roundToEuro !== undefined ? Boolean(saved.roundToEuro) : DEFAULTS.roundToEuro,
+              includePrevRounding: saved.includePrevRounding !== undefined ? Boolean(saved.includePrevRounding) : DEFAULTS.includePrevRounding,
+              prevRoundingAmount: saved.prevRoundingAmount !== undefined ? Number(saved.prevRoundingAmount) : DEFAULTS.prevRoundingAmount,
+              includeAdminFee: saved.includeAdminFee !== undefined ? Boolean(saved.includeAdminFee) : DEFAULTS.includeAdminFee
+            });
           }
-        }
-
-        applyParamsToInputs(initialParams);
-        calculate();
-
-        [el.prevDate, el.prevReading, el.currDate, el.currReading, el.roundToEuro, el.includePrevRounding, el.includeAdminFee].forEach(function (node) {
-          if (!node) return;
-          node.addEventListener(`input`, calculate);
-          node.addEventListener(`change`, calculate);
-        });
-
-        el.chips.forEach(function (btn) {
-          btn.addEventListener(`click`, function () {
-            const prev = el.prevReading ? Number(el.prevReading.value) : DEFAULTS.prevReading;
-            const addMc = Number(btn.getAttribute(`data-mc`));
-            if (el.currReading && Number.isFinite(prev) && Number.isFinite(addMc)) {
-              el.currReading.value = prev + addMc;
-              calculate();
-            }
-          });
-        });
-
-        if (el.saveParamsBtn) el.saveParamsBtn.addEventListener(`click`, saveParams);
-        if (el.resetParamsBtn) el.resetParamsBtn.addEventListener(`click`, resetDefaults);
-        if (el.pdfBtn) el.pdfBtn.addEventListener(`click`, generateSummaryPdf);
-        if (el.verifyRefBtn) el.verifyRefBtn.addEventListener(`click`, loadReferenceBill);
-
-        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
-          window.notebookAppApi.notifyAppReady();
+        } catch (err) {
+          // Fallback to defaults if state load fails
         }
       }
 
-      init();
-    })();
+      calculate();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener(`DOMContentLoaded`, initApp);
   </script>
 </body>
 </html>
