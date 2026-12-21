@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#006bd6">
+  <meta name="description" content="Calcolatore PWA responsive per la fattura acqua Sistemi Salerno.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Fattura acqua">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23006bd6'/%3E%3Cpath d='M32 13C32 13 18 28.5 18 38.5C18 46.5 24.3 52 32 52C39.7 52 46 46.5 46 38.5C46 28.5 32 13 32 13Z' fill='%23ffffff'/%3E%3Cpath d='M25.5 38.5C25.5 42.4 28.4 45.5 32 45.5' stroke='%23006bd6' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <title>Calcolo fattura acqua</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Header -->
+    <header class="headline-stack">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" fill="currentColor" fill-opacity="0.16"></path>
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+          <path d="M9.5 14.5a3.5 3.5 0 0 0 3.5 3.5"></path>
+        </svg>
+      </div>
+      <p class="eyebrow">Fattura acqua • Servizio idrico integrato</p>
+      <h1>Calcolo fattura acqua</h1>
+      <p class="lede" id="subtitleText">Sistemi Salerno • fino al 31-12-2026</p>
+      <button id="installBtn" class="btn btn-secondary" hidden style="margin-top: 8px;">📲 Installa App su Smartphone</button>
+    </header>
+
+    <!-- Primary Output (Hero Bento) -->
+    <section aria-label="Riepilogo importo calcolato" id="resultSection">
+      <div class="hero-bento">
+        <div class="tile figure hero-primary">
+          <div class="hero-header-row">
+            <div>
+              <span class="figure-label">Totale calcolato</span>
+              <div class="figure-value" id="totalAmount">56,41 €</div>
+            </div>
+            <div class="badge-group">
+              <span class="pill-badge" id="badgeDays">32 giorni</span>
+              <span class="pill-badge neutral" id="badgeMc">15 mc</span>
+            </div>
+          </div>
+
+          <div class="composition-bar-wrap">
+            <div class="composition-bar" role="img" aria-label="Composizione percentuale della fattura">
+              <div class="comp-seg comp-acq" id="segAcq" style="width: 57%;"></div>
+              <div class="comp-seg comp-dep" id="segDep" style="width: 23%;"></div>
+              <div class="comp-seg comp-fog" id="segFog" style="width: 3%;"></div>
+              <div class="comp-seg comp-fix" id="segFix" style="width: 7%;"></div>
+              <div class="comp-seg comp-tax" id="segTax" style="width: 10%;"></div>
+            </div>
+            <div class="composition-legend" id="compLegend">
+              <span class="legend-item"><span class="legend-dot comp-acq"></span>Acquedotto</span>
+              <span class="legend-item"><span class="legend-dot comp-dep"></span>Depurazione</span>
+              <span class="legend-item"><span class="legend-dot comp-fog"></span>Fognatura</span>
+              <span class="legend-item"><span class="legend-dot comp-fix"></span>Fissa e oneri</span>
+              <span class="legend-item"><span class="legend-dot comp-tax"></span>IVA e altro</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tile figure">
+          <span class="figure-label">Quota fissa (giorni)</span>
+          <div class="figure-value" id="fixedGross">2,30 €</div>
+          <span class="figure-caption" id="fixedCaption">IVA 10% inclusa</span>
+        </div>
+
+        <div class="tile figure">
+          <span class="figure-label">Quota variabile (mc)</span>
+          <div class="figure-value" id="varGross">53,61 €</div>
+          <span class="figure-caption" id="varCaption">IVA 10% inclusa</span>
+        </div>
+
+        <div class="tile figure">
+          <span class="figure-label">Imponibile e imposte</span>
+          <div class="figure-value" id="imponibileVal">51,24 €</div>
+          <span class="figure-caption" id="ivaSub">IVA 10%: 5,08 € • IVA 22%: 0,09 €</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reading & Period Summary Strip -->
+    <section class="tile reading-strip" aria-label="Riepilogo letture e periodo">
+      <div class="reading-cell">
+        <span class="figure-label">Data e lettura precedente</span>
+        <span class="reading-val" id="showPrev">29/11/2026 • 563 mc</span>
+      </div>
+      <div class="reading-cell">
+        <span class="figure-label">Data e lettura attuale</span>
+        <span class="reading-val" id="showCurr">31/12/2026 • 578 mc</span>
+      </div>
+      <div class="reading-cell">
+        <span class="figure-label">Giorni e consumo totale</span>
+        <span class="reading-val" id="showPeriod">32 giorni • 15 mc (0,47 mc/g)</span>
+      </div>
+    </section>
+
+    <!-- Main Workspace: Inputs + Detailed Table -->
+    <main class="workspace-grid">
+      <!-- Left: Calculator Controls -->
+      <section class="tile controls-tile" aria-label="Parametri di calcolo">
+        <h2 class="section-title">Parametri di calcolo</h2>
+        <p class="section-subtitle">Inserisci le date e le letture del contatore per aggiornare il calcolo in tempo reale.</p>
+
+        <div class="inputs-wrapper">
+          <div class="form-grid">
+            <div class="field" id="fieldPrevDate">
+              <label for="prevDate">Data lettura precedente</label>
+              <input type="date" id="prevDate" value="2026-11-29">
+            </div>
+            <div class="field" id="fieldPrevReading">
+              <label for="prevReading">Lettura precedente (mc)</label>
+              <input type="number" id="prevReading" value="563" min="0" step="1" inputmode="numeric">
+            </div>
+            <div class="field" id="fieldCurrDate">
+              <label for="currDate">Data lettura attuale</label>
+              <input type="date" id="currDate" value="2026-12-31">
+            </div>
+            <div class="field is-primary" id="fieldCurrReading">
+              <label for="currReading">Lettura attuale (mc)</label>
+              <input type="number" id="currReading" value="578" min="0" step="1" inputmode="numeric">
+            </div>
+          </div>
+
+          <div id="errorBox" class="status-banner error" role="alert" hidden></div>
+
+          <div class="chips-section">
+            <span class="figure-label">Elenco consumi rapidi</span>
+            <div class="chips-row" role="group" aria-label="Consumi rapidi">
+              <button type="button" class="chip-btn" data-mc="0">0 mc</button>
+              <button type="button" class="chip-btn" data-mc="5">5 mc</button>
+              <button type="button" class="chip-btn" data-mc="10">10 mc</button>
+              <button type="button" class="chip-btn active" data-mc="15">15 mc</button>
+              <button type="button" class="chip-btn" data-mc="20">20 mc</button>
+              <button type="button" class="chip-btn" data-mc="30">30 mc</button>
+            </div>
+          </div>
+
+          <div class="options-list">
+            <label class="toggle-row">
+              <input type="checkbox" id="roundToEuro">
+              <span>Arrotondamento del totale all’euro</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="includePrevRounding" checked>
+              <span>Includi arrotondamento fattura precedente (+0,20 € F.C. IVA)</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="includeAdminFee" checked>
+              <span>Includi spese amministrative Art. 55 (0,41 € + IVA 22%)</span>
+            </label>
+          </div>
+
+          <div class="actions-stack">
+            <div class="actions-row">
+              <button type="button" class="btn btn-primary" id="saveParamsBtn">💾 Salva parametri in locale</button>
+              <button type="button" class="btn btn-secondary" id="pdfBtn">📄 Genera PDF riassuntivo</button>
+            </div>
+            <div class="actions-row">
+              <button type="button" class="btn btn-link" id="verifyBillBtn">🧾 Ultima fattura (155,00 €)</button>
+              <button type="button" class="btn btn-link" id="resetParamsBtn">🔄 Ripristina predefiniti (31-12-2026)</button>
+            </div>
+            <div id="statusFeedback" class="status-banner success" role="status" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Itemized Invoice Breakdown -->
+      <section class="tile" aria-label="Quadro di dettaglio">
+        <h2 class="section-title">Quadro di dettaglio</h2>
+        <p class="section-subtitle">Voci di calcolo allineate alla struttura della fattura fornita in input.</p>
+
+        <div class="tier-summary" id="tierSummary">
+          <span class="pill-badge neutral">Agevolata: 2 mc</span>
+          <span class="pill-badge neutral">Base: 5 mc</span>
+          <span class="pill-badge neutral">1ª eccedenza: 8 mc</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="detail-table">
+            <thead>
+              <tr>
+                <th>Voce di spesa</th>
+                <th class="num">Quantità</th>
+                <th class="num">Tariffa (€)</th>
+                <th class="num">Importo (€)</th>
+                <th class="num">IVA</th>
+              </tr>
+            </thead>
+            <tbody id="breakdownBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Collapsible Integrated Parameters -->
+    <details class="params-accordion" id="paramsAccordion">
+      <summary class="params-summary">
+        <span>Parametri integrati utilizzati</span>
+        <svg class="params-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </summary>
+      <div class="params-grid">
+        <div class="param-card">
+          <span class="param-name">Quota fissa Acquedotto</span>
+          <span class="param-val">0,065463 €/giorno (23,894134 €/anno)</span>
+        </div>
+        <div class="param-card">
+          <span class="param-name">Acquedotto – Tariffa agevolata</span>
+          <span class="param-val">1,144691 €/mc (0-18 mc/anno, pro-rata)</span>
+        </div>
+        <div class="param-card">
+          <span class="param-name">Acquedotto – Tariffa base</span>
+          <span class="param-val">1,975516 €/mc (19-72 mc/anno, pro-rata)</span>
+        </div>
+        <div class="param-card">
+          <span class="param-name">Acquedotto – Prima eccedenza</span>
+          <span class="param-val">2,529398 €/mc (>72 mc/anno)</span>
+        </div>
+        <div class="param-card">
+          <span class="param-name">Fognatura (IVA 10%)</span>
+          <span class="param-val">0,121462 €/mc</span>
+        </div>
+        <div class="param-card">
+          <span class="param-name">Depurazione (IVA 10%)</span>
+          <span class="param-val">0,869455 €/mc</span>
+        </div>
+        <div class="param-card">
+          <span class="param-name">Oneri di perequazione (× 3 servizi)</span>
+          <span class="param-val">UI1 0,006 • UI2 0,009 • UI3 0,0179 €/mc (Totale 0,098700 €/mc)</span>
+        </div>
+        <div class="param-card">
+          <span class="param-name">Addebiti diversi (Art. 55 REG Utenza)</span>
+          <span class="param-val">0,41 € fisso (IVA 22%)</span>
+        </div>
+        <div class="param-card">
+          <span class="param-name">Arrotondamento precedente (F.C. IVA)</span>
+          <span class="param-val">0,20 € (0,13 € fattura di riferimento)</span>
+        </div>
+        <div class="param-card">
+          <span class="param-name">Delibera di riferimento</span>
+          <span class="param-val">Delibera EIC n. 53 del 30/10/2026 - Sistemi Salerno</span>
+        </div>
+      </div>
+    </details>
+
+    <footer class="app-footer">
+      <p>Calcolo fattura acqua - Sistemi Salerno</p>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
